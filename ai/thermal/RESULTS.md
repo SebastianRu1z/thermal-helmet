@@ -9,6 +9,7 @@ Scored at the 0.35 confidence cutoff on pictures kept out of training. **Wrong**
 | thermal round 1 | 52% found, 9 wrong | 81% found, 3 wrong | 90% found, 6 wrong | 87% found, 5 wrong | 60% found, 7 wrong |
 | thermal round 2 | 63% found, 19 wrong | 88% found, 5 wrong | 92% found, 9 wrong | 92% found, 4 wrong | 77% found, 4 wrong |
 | thermal round 3 | 60% found, 9 wrong | 88% found, 10 wrong | 91% found, 7 wrong | 91% found, 4 wrong | 88% found, 4 wrong |
+| thermal round 4 | 59% found, 10 wrong | 91% found, 5 wrong | 90% found, 8 wrong | 93% found, 3 wrong | 89% found, 2 wrong |
 
 - Street: 58 frames from the end of a clip whose earlier part was used in training, full of small, far, overlapping people. Extra or badly placed boxes on a person are not counted as wrong there.
 - Park: 61 pictures, 43 people, plus dogs. Indoor: 348 pictures from one session.
