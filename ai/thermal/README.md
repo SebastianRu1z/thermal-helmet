@@ -2,6 +2,8 @@
 
 Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. Training is still running: see [RESULTS.md](RESULTS.md) for the latest scores.
 
+![Boxes on pictures the AI never saw](examples.png)
+
 - `thermal_view.py`: the program for the Pi (or a laptop)
 - `setup_pi.sh`: run once on the Pi; `run_on_pi.sh`: run every game
 - `thermal_people.pt`: the best trained model so far
