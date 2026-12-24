@@ -1,0 +1,20 @@
+
+== yolo26n.pt 320
+day, near            cutoff 0.25: found  72% right  87% | cutoff 0.35: found  67% right  92% | cutoff 0.45: found  62% right  95%
+day, far             cutoff 0.25: found  37% right  87% | cutoff 0.35: found  32% right  92% | cutoff 0.45: found  28% right  94%
+night, lit, near     cutoff 0.25: found  60% right  85% | cutoff 0.35: found  54% right  91% | cutoff 0.45: found  48% right  94%
+night, lit, far      cutoff 0.25: found  23% right  63% | cutoff 0.35: found  19% right  68% | cutoff 0.45: found  16% right  74%
+night, dark, near    cutoff 0.25: found  38% right  72% | cutoff 0.35: found  31% right  81% | cutoff 0.45: found  26% right  86%
+night, dark, far     cutoff 0.25: found  12% right  47% | cutoff 0.35: found   8% right  53% | cutoff 0.45: found   6% right  58%
+nobody there, day    cutoff 0.25: 16 false boxes in 300 | cutoff 0.35: 8 false boxes in 300 | cutoff 0.45: 4 false boxes in 300
+nobody there, night  cutoff 0.25: 60 false boxes in 300 | cutoff 0.35: 38 false boxes in 300 | cutoff 0.45: 29 false boxes in 300
+
+== r3_0.75.pt 320
+day, near            cutoff 0.25: found  73% right  86% | cutoff 0.35: found  70% right  90% | cutoff 0.45: found  65% right  94%
+day, far             cutoff 0.25: found  47% right  80% | cutoff 0.35: found  42% right  87% | cutoff 0.45: found  36% right  93%
+night, lit, near     cutoff 0.25: found  63% right  84% | cutoff 0.35: found  59% right  89% | cutoff 0.45: found  52% right  92%
+night, lit, far      cutoff 0.25: found  37% right  72% | cutoff 0.35: found  31% right  80% | cutoff 0.45: found  27% right  85%
+night, dark, near    cutoff 0.25: found  47% right  78% | cutoff 0.35: found  41% right  87% | cutoff 0.45: found  35% right  91%
+night, dark, far     cutoff 0.25: found  23% right  55% | cutoff 0.35: found  18% right  66% | cutoff 0.45: found  14% right  71%
+nobody there, day    cutoff 0.25: 29 false boxes in 300 | cutoff 0.35: 13 false boxes in 300 | cutoff 0.45: 4 false boxes in 300
+nobody there, night  cutoff 0.25: 66 false boxes in 300 | cutoff 0.35: 41 false boxes in 300 | cutoff 0.45: 22 false boxes in 300

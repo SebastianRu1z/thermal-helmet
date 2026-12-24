@@ -1,0 +1,30 @@
+
+== yolo26n.pt 640
+day, near            cutoff 0.25: found  83% right  81% | cutoff 0.35: found  79% right  88% | cutoff 0.45: found  76% right  92%
+day, far             cutoff 0.25: found  64% right  87% | cutoff 0.35: found  58% right  90% | cutoff 0.45: found  53% right  94%
+night, lit, near     cutoff 0.25: found  61% right  78% | cutoff 0.35: found  56% right  85% | cutoff 0.45: found  50% right  90%
+night, lit, far      cutoff 0.25: found  36% right  63% | cutoff 0.35: found  30% right  70% | cutoff 0.45: found  24% right  77%
+night, dark, near    cutoff 0.25: found  17% right  68% | cutoff 0.35: found  13% right  77% | cutoff 0.45: found   9% right  83%
+night, dark, far     cutoff 0.25: found   6% right  38% | cutoff 0.35: found   5% right  51% | cutoff 0.45: found   3% right  61%
+nobody there, day    cutoff 0.25: 27 false boxes in 300 | cutoff 0.35: 19 false boxes in 300 | cutoff 0.45: 11 false boxes in 300
+nobody there, night  cutoff 0.25: 108 false boxes in 300 | cutoff 0.35: 72 false boxes in 300 | cutoff 0.45: 44 false boxes in 300
+
+== mix_0.75.pt 640
+day, near            cutoff 0.25: found  85% right  79% | cutoff 0.35: found  82% right  84% | cutoff 0.45: found  77% right  88%
+day, far             cutoff 0.25: found  70% right  81% | cutoff 0.35: found  65% right  88% | cutoff 0.45: found  59% right  92%
+night, lit, near     cutoff 0.25: found  66% right  80% | cutoff 0.35: found  61% right  87% | cutoff 0.45: found  56% right  91%
+night, lit, far      cutoff 0.25: found  46% right  74% | cutoff 0.35: found  40% right  82% | cutoff 0.45: found  35% right  89%
+night, dark, near    cutoff 0.25: found  32% right  67% | cutoff 0.35: found  25% right  75% | cutoff 0.45: found  20% right  82%
+night, dark, far     cutoff 0.25: found  18% right  54% | cutoff 0.35: found  15% right  66% | cutoff 0.45: found  12% right  76%
+nobody there, day    cutoff 0.25: 34 false boxes in 300 | cutoff 0.35: 24 false boxes in 300 | cutoff 0.45: 14 false boxes in 300
+nobody there, night  cutoff 0.25: 89 false boxes in 300 | cutoff 0.35: 42 false boxes in 300 | cutoff 0.45: 20 false boxes in 300
+
+== r3_0.75.pt 640
+day, near            cutoff 0.25: found  84% right  80% | cutoff 0.35: found  81% right  87% | cutoff 0.45: found  76% right  90%
+day, far             cutoff 0.25: found  67% right  84% | cutoff 0.35: found  63% right  90% | cutoff 0.45: found  58% right  94%
+night, lit, near     cutoff 0.25: found  64% right  82% | cutoff 0.35: found  59% right  89% | cutoff 0.45: found  53% right  94%
+night, lit, far      cutoff 0.25: found  47% right  75% | cutoff 0.35: found  41% right  84% | cutoff 0.45: found  35% right  89%
+night, dark, near    cutoff 0.25: found  30% right  70% | cutoff 0.35: found  22% right  79% | cutoff 0.45: found  15% right  89%
+night, dark, far     cutoff 0.25: found  19% right  58% | cutoff 0.35: found  14% right  71% | cutoff 0.45: found  11% right  81%
+nobody there, day    cutoff 0.25: 32 false boxes in 300 | cutoff 0.35: 19 false boxes in 300 | cutoff 0.45: 8 false boxes in 300
+nobody there, night  cutoff 0.25: 60 false boxes in 300 | cutoff 0.35: 27 false boxes in 300 | cutoff 0.45: 13 false boxes in 300
