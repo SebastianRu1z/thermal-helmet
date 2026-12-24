@@ -1,0 +1,9 @@
+# big or private things that stay out of the repo
+data/
+mix*/
+runs/
+ai/ai/
+__pycache__/
+*.zip
+*_ncnn_model/
+.env
