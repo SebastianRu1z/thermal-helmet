@@ -1,0 +1,22 @@
+partdown 2
+part "Rear box lid (print)" {
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 3, infill: 40)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 3, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use tray = part("tray.part")
+  param thick: length = 2.4 in 2..4 "Thickness"
+  sketch plan on xy(tray.top) { plate = rect(tray.bx, tray.y2 - tray.y1, center: [0, (tray.y1 + tray.y2) / 2], corner: 5) + repeat(circle(d: 9), at: [[-tray.bx / 2 - 2, tray.bay], [tray.bx / 2 + 2, tray.bay]]) }
+  plate = extrude(plan, thick)
+  // a short lip that keeps it centered
+  sketch lip_plan on xy(tray.top + 0.5) { lip = rect(70, tray.pi_room - 0.8, center: [0, tray.bay + tray.pi_room / 2], corner: 2) - rect(66, tray.pi_room - 4.8, center: [0, tray.bay + tray.pi_room / 2], corner: 1) }
+  lip = extrude(lip_plan, 3.5, down: true)
+  sketch vents_plan on plate.top { vents = repeat(slot(from: [0, -6], to: [0, 6], width: 3.5), at: row(from: [-24, tray.bay + tray.pi_room / 2], to: [24, tray.bay + tray.pi_room / 2], count: 7)) }
+  vents = cut(vents_plan)
+  screws = hole(plate.top, at: [[-tray.bx / 2 - 2, tray.bay], [tray.bx / 2 + 2, tray.bay]], d: 3.4)
+  frame screw_seats = axis(screws, at: plate.top)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top)
+}

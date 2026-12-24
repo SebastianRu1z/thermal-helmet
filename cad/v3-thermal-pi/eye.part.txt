@@ -1,0 +1,35 @@
+partdown 2
+part "Your eye (stand-in)" {
+  // rough: a typical eye, shown to check the view. The sizes that set the whole eyepiece live here
+  color "#f1efe9"
+  mass 7.5 g
+  bought
+  designation ""
+  param half_ipd: length = 32 in 27..38 "MEASURE half your pupil distance"
+  param glasses_depth: length = 22 in 12..45 "MEASURE eye to front, safety glasses"
+  param goggles_depth: length = 40 in 25..60 "MEASURE eye to front, sealed goggles"
+  param clearance: length = 13 in 8..30 "Gap from eyewear to pod"
+  // why: the user wears eye protection under the pod, so it is placed to clear the deeper kind
+  let stand_off = max(glasses_depth, goggles_depth) + clearance
+  param lens_d: length = 50 in 35..75 "Lens width"
+  param focal: length = 50 in 35..100 "Lens focal length"
+  param lens_t: length = 2 in 1..12 "Lens edge thickness"
+  let cx = -half_ipd
+  let cz = -45
+  // the front of the eye is 102 forward of the helmet's middle, and the pupil sits 3 behind it
+  let pupil_y = 99
+  let rear = 102 + stand_off
+  let lens_y = rear + lens_t / 2
+  let relief = lens_y - pupil_y
+  // the screen sits just inside the focal length, so it looks about 2 m away
+  let screen_gap = focal * 2000 / (2000 + focal)
+  let screen_y = lens_y + screen_gap
+  // how much of the screen's width can be seen through the lens at once
+  let seen = focal * (lens_d - 3) / relief
+  sketch half on yz(cx) { slice = path([-78, cz], arc([-102, cz], through: [-90, cz + 12])) }
+  ball = revolve(half, axis: x, at: cz)
+  sketch iris_plan on xz(101) { iris = circle(d: 11, center: [cx, cz]) - circle(d: 5, center: [cx, cz]) }
+  iris = extrude(iris_plan, 0.9)
+  color iris.end "#5d7f95"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

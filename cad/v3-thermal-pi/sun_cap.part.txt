@@ -1,0 +1,24 @@
+partdown 2
+part "Sun cap (print)" {
+  // why: covers the lens whenever it isn't in use, since a lens can focus the sun onto the screen
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 3, infill: 100)
+  warning "PLA can soften in a hot car or strong sun. Print it thick and in a light color."
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(walls: 3, infill: 100), material "TPU"
+  use tube = part("focus_tube.part")
+  param grip: length = 0.3 in 0..1 "Squeeze on the foam"
+  let r = tube.flange_r + 2 - grip
+  // the closed face
+  sketch face_plan on xy { face = circle(r: r + 1.8) }
+  face = extrude(face_plan, 1.8)
+  // the skirt that slips over the foam eye ring
+  sketch skirt_plan on xy(1.8) { skirt = circle(r: r + 1.8) - circle(r: r) }
+  skirt = extrude(skirt_plan, 6)
+  // a tab to pull it off by, and a hole to tie it to the pod with the thin cord
+  sketch tab_plan on xy { tab = slot(from: [r - 2, 0], to: [r + 7, 0], width: 11) - circle(d: 4, center: [r + 7, 0]) }
+  tab = extrude(tab_plan, 1.8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(face.bottom, at: [0, 0])
+}

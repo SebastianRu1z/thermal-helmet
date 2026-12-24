@@ -1,0 +1,24 @@
+partdown 2
+part "Raspberry Pi 4 (buy)" {
+  // stands on its long edge behind the battery, with its power and video sockets facing up
+  color "#3f7a4c"
+  mass 60 g
+  bought
+  designation "Raspberry Pi 4 Model B, with stick-on heat sinks and SD card"
+  use bank = part("bank.part")
+  let y0 = 148.8 + bank.d + 1 + 2.4 + 5
+  let z0 = 1
+  sketch board_plan on xz(-y0 - 1.5) { board = rect(85, 56, center: [0, z0 + 28], corner: 3) }
+  board = extrude(board_plan, 1.5)
+  // the sockets and chips on its outer face
+  sketch big_plan on xz(-y0 - 1.5) { usb = rect(17, 14, center: [-36, z0 + 47]) + rect(17, 14, center: [-36, z0 + 29]) + rect(21, 15, center: [-34, z0 + 10]) }
+  big_sockets = extrude(big_plan, 14.5, down: true)
+  color big_sockets "#a9adb0"
+  sketch chip_plan on xz(-y0 - 1.5) { chip = rect(15, 15, center: [12, z0 + 30]) }
+  heat_sink = extrude(chip_plan, 8, down: true)
+  color heat_sink "#8d9196"
+  sketch small_plan on xz(-y0 - 1.5) { small = rect(9, 7, center: [31, z0 + 53]) + rect(7, 7, center: [16.5, z0 + 53]) + rect(7, 7, center: [3, z0 + 53]) }
+  small_sockets = extrude(small_plan, 3.3, down: true)
+  color small_sockets "#a9adb0"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

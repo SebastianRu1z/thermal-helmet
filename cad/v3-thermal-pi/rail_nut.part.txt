@@ -1,0 +1,26 @@
+partdown 2
+part "Rail slide nut (print first)" {
+  // slides into the rail's groove from its open end; it is also the test piece for the groove
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 5, infill: 100)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 5, infill: 100), material "PETG"
+  or made by print(process: "SLS", walls: 5), material "PA12"
+  use rail = part("side_rail.part")
+  param gap: length = 0.3 in 0.1..0.8 "Clearance in the groove, each side"
+  let top_z = rail.face - rail.rail_lip - 0.1
+  let t = rail.inner_d - 0.3
+  sketch plan on xy(top_z - t) { bar = rect(42, rail.inner_w - 2 * gap, center: [-12.5, 0], corner: 1.5) }
+  bar = extrude(plan, t)
+  sketch holes_plan on xy(top_z) { holes = circle(d: 3.4, center: [-26.5, 0]) + circle(d: 3.4, center: [1.5, 0]) }
+  holes = cut(holes_plan)
+  sketch nuts_plan on xy(top_z - t + 2.4) { nuts = ngon(6, across: 5.7, center: [-26.5, 0]) + ngon(6, across: 5.7, center: [1.5, 0]) }
+  nut_pockets = cut(nuts_plan, depth: 5)
+  frame pivot = place(origin: [-26.5, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [1.5, 0, rail.face + 5.8], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame nut_a = place(origin: [-26.5, 0, top_z - t + 2.4], z: [0, 0, -1], x: [1, 0, 0])
+  frame nut_b = place(origin: [1.5, 0, top_z - t + 2.4], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(bar.top, at: [-12.5, 0])
+}

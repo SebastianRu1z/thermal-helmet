@@ -1,0 +1,34 @@
+partdown 2
+part "Your front mount (sizes guessed)" {
+  // rough: drawn from a photo with no scale. Measure the real pocket and type the sizes in here
+  material "PA12"
+  color "#b59a6a"
+  bought
+  designation ""
+  param pocket_top_w: length = 40 in 25..60 "MEASURE pocket width at top"
+  param pocket_bottom_w: length = 48 in 25..70 "MEASURE pocket width at bottom"
+  param pocket_h: length = 42 in 25..60 "MEASURE pocket height"
+  param pocket_depth: length = 9 in 6..16 "MEASURE pocket depth, front to floor"
+  param lip_t: length = 3 in 1.5..6 "MEASURE lip thickness"
+  param undercut: length = 3 in 1.5..6 "MEASURE space behind the lips"
+  let hh = pocket_h / 2
+  let ow = pocket_bottom_w / 2 + 7
+  // rough: the side wings wrap round the shell to a screw at each side
+  sketch wing_plan on xz(-13) { bent = path([-60, -21], arc([60, -21], through: [0, 3.5]), line([58, -26]), arc([-58, -26], through: [0, -3])) }
+  wings = extrude(wing_plan, 26)
+  // the frame round the pocket
+  sketch frame_plan on xy(-9) { frame_shape = polygon([[-pocket_top_w / 2 - 7, hh + 7], [pocket_top_w / 2 + 7, hh + 7], [ow, -hh - 8], [-ow, -hh - 8]], corner: 4) }
+  body = extrude(frame_plan, 9 + pocket_depth)
+  // the thick bottom lip that the cords hook under
+  sketch lip_plan on xy(pocket_depth - 1) { bar = rect(2 * ow, 7.5, center: [0, -hh - 4.2], corner: 3) }
+  bottom_lip = extrude(lip_plan, 4)
+  // the pocket
+  sketch pocket_plan on xy(20) { pocket = polygon([[-pocket_top_w / 2, hh], [pocket_top_w / 2, hh], [pocket_bottom_w / 2, -hh], [-pocket_bottom_w / 2, -hh]], corner: 1.5) }
+  pocket = cut(pocket_plan, depth: 20)
+  // rough: the space behind both lips, not visible in the photo
+  sketch under_plan on xy(pocket_depth - lip_t) { under = rect(pocket_top_w - 4, pocket_h + 2 * undercut) }
+  under = cut(under_plan, depth: pocket_depth - lip_t)
+  // the shell behind it
+  behind = cut(import: "helmet_solid.part", origin: place(origin: [0, -132.3, 49], z: [0, -0.9516, 0.3074], x: [1, 0, 0]))
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

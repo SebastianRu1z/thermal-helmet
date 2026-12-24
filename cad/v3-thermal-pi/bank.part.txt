@@ -1,0 +1,17 @@
+partdown 2
+part "USB power bank (buy)" {
+  // rough: measure yours and type the sizes in here
+  color "#8d9196"
+  mass 180 g
+  bought
+  designation "USB power bank, about 5000 mAh"
+  param w: length = 100 in 60..140 "MEASURE power bank width"
+  param h: length = 65 in 50..90 "MEASURE power bank height"
+  param d: length = 15 in 8..25 "MEASURE power bank thickness"
+  sketch plan on xy(-1.6) { outline = rect(w, d, center: [0, 149.3 + d / 2], corner: 4) }
+  body = extrude(plan, h)
+  sketch port_plan on body.right { port = rect(4, 9, center: [149.3 + d / 2, h - 14], corner: 1.5) }
+  port = cut(port_plan, depth: 4)
+  color port.floor "#5a5a5a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -6,5 +6,6 @@ Written in Partdown, a text-based CAD language used by Claude's 3D Builds. All s
 |---|---|
 | `v1-infrared-no-pi` | Infrared camera wired straight to a screen. No AI |
 | `v2-infrared-pi` | Day/night camera, infrared flashlight and a Pi in a rear box |
+| **`v3-thermal-pi`** | **Current design.** Thermal camera, no flashlight, and a raised position that leaves both eyes clear |
 
 Sizes marked `MEASURE` are guesses. Check them against the real part before printing.

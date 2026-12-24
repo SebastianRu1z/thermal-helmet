@@ -1,0 +1,27 @@
+partdown 2
+part "Sliding latch (print)" {
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 5, infill: 80)
+  warning "PLA creeps under a tight screw, so recheck it often. PETG is meant to cope better."
+  or made by print(walls: 5, infill: 80), material "PETG"
+  or made by print(process: "SLS", walls: 5), material "PA12"
+  use mount = part("shroud.part")
+  use insert = part("insert.part")
+  let hh = mount.pocket_h / 2
+  let t = insert.latch_t
+  // why: narrow enough at the top to rise in the pocket, which gets narrower upward
+  let top_x = mount.pocket_top_w / 2 + (hh - 3 - insert.lift) * (mount.pocket_bottom_w - mount.pocket_top_w) / (2 * mount.pocket_h) - 0.4
+  // slides down behind the bottom lip of the mount
+  sketch plan on xy(1) { body = polygon([[-top_x, 3], [top_x, 3], [22.3, -hh + 1], [mount.pocket_top_w / 2 - 3, -hh + 1], [mount.pocket_top_w / 2 - 3, -hh - mount.undercut + 0.6], [-mount.pocket_top_w / 2 + 3, -hh - mount.undercut + 0.6], [-mount.pocket_top_w / 2 + 3, -hh + 1], [-22.3, -hh + 1]], corner: 0.8) }
+  latch = extrude(plan, t)
+  // holes for the two lock screws, with nuts held at the back
+  sketch holes_plan on xy(1 + t) { holes = circle(d: 3.3, center: [17, -4]) + circle(d: 3.3, center: [-17, -4]) }
+  holes = cut(holes_plan)
+  sketch nuts_plan on xy(1 + 2.4) { nuts = ngon(6, across: 5.7, center: [17, -4]) + ngon(6, across: 5.7, center: [-17, -4]) }
+  nut_pockets = cut(nuts_plan, depth: 5)
+  frame nut_a = place(origin: [17, -4, 3.4], z: [0, 0, -1])
+  frame nut_b = place(origin: [-17, -4, 3.4], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(latch.top, at: [0, 0])
+}

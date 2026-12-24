@@ -1,0 +1,76 @@
+partdown 2
+part "Thermal camera and button mount (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 4, infill: 40)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use rail = part("side_rail.part")
+  use cam = part("camera.part")
+  param plate_t: length = 5.5 in 4..8 "Plate thickness"
+  param button_d: length = 12.2 in 6..20 "MEASURE button hole"
+  param hood: length = 8 in 4..14 "How far the hood sticks out past the lens"
+  let z0 = rail.face + 0.3
+  let ry = rail.rail_h / 2
+  // lies on the outside of the rail
+  sketch plate_plan on xy(z0) { plate = rect(76, ry + 12, center: [0, (ry - 6) / 2], corner: 4) }
+  plate = extrude(plate_plan, plate_t)
+  // why: the rail leans 20.8 degrees, so the camera's box is turned back to stand upright and keep the picture level
+  param lean: angle = 20.8 in 0..40 "MEASURE how far the rail leans"
+  let c = cos(lean)
+  let s = sin(lean)
+  let wall = 2.5
+  let tall = cam.long + 1 + 2 * wall
+  let wide = cam.body_h + 1 + 2 * wall
+  // the middle of the box: above the rail, with room toward the helmet for the USB plug and its cable
+  let cy = 34.2
+  let cz = 42.2
+  let back = 10
+  let inner = back + cam.d + 1.5
+  let front = inner + wall
+  let top_ear = [cy + c * (tall / 2 + 2.5), cz + s * (tall / 2 + 2.5)]
+  let side_ear = [cy - s * (wide / 2 + 2.5) - 20 * c, cz + c * (wide / 2 + 2.5) - 20 * s]
+  let outline = formula(is: rect(tall, wide, center: [cy, cz], corner: 5, turn: lean) + circle(d: 9, center: top_ear) + circle(d: 9, center: side_ear) + rect(8, 9, center: [cy + c * (tall / 2 - 1.5), cz + s * (tall / 2 - 1.5)], turn: lean) + rect(9, 8, center: [cy - s * (wide / 2 - 1.5) - 20 * c, cz + c * (wide / 2 - 1.5) - 20 * s], turn: lean))
+  sketch box_plan on yz(back) { box = outline() }
+  box = extrude(box_plan, front - back)
+  // a web that ties the box to the plate
+  sketch web_plan on yz(back) { web = polygon([[-8, z0 + 2], [15, z0 + 2], [8, 26], [-1, 34], [-5, 34]], corner: 1) }
+  web = extrude(web_plan, front - back)
+  // the camera slides in from behind
+  sketch pocket_plan on yz(inner) { pocket = rect(cam.long + 1, cam.body_h + 1, center: [cy, cz], corner: 5, turn: lean) }
+  pocket = cut(pocket_plan, depth: inner - back + 1)
+  // an open notch toward the helmet, so the plug and its cable slide in with the camera
+  sketch notch_plan on yz(inner) { notch = rect(22, 12, center: [cy + s * (wide / 2), cz - c * (wide / 2)], turn: lean) }
+  notch = cut(notch_plan, depth: inner - back + 1)
+  // why: a hood sets the lens back, so a pellet is less likely to reach it. Nothing clear may cover it: this camera can't see through plastic or glass
+  let ly = cy + c * cam.lens_off
+  let lz = cz + s * cam.lens_off
+  sketch hood_plan on yz(front - 0.5) { hood = circle(d: 31, center: [ly, lz]) }
+  hood_ring = extrude(hood_plan, hood + 0.5)
+  sketch window_low on yz(inner - 0.5) { window = circle(d: 17, center: [ly, lz]) }
+  sketch window_high on yz(front + hood + 0.1) { window = circle(d: 26, center: [ly, lz]) }
+  window = cut(loft: [window_low, window_high])
+  sketch pilots_plan on yz(back + 10) { pilots = repeat(circle(d: 2.6), at: [top_ear, side_ear]) }
+  pilots = cut(pilots_plan, depth: 11)
+  // the AI button faces outward, where a gloved hand can find it
+  let by = ry + 9
+  sketch button_plan on xy(z0) { block = rect(24, 26, center: [-25, by], corner: 4) }
+  button_block = extrude(button_plan, 27)
+  sketch cavity_plan on xy(z0 + 24) { cavity = rect(18, 20, center: [-25, by], corner: 2) }
+  cavity = cut(cavity_plan, depth: 21)
+  sketch button_hole_plan on xy(z0 + 27) { button_hole = circle(d: button_d, center: [-25, by]) }
+  button_hole = cut(button_hole_plan, depth: 5)
+  // a side door to reach the button's nut and wires
+  sketch door_plan on yz(-30) { door = rect(18, 18, center: [by, z0 + 13.5], corner: 2) }
+  door = cut(door_plan, depth: 8)
+  // the front screw is a pivot; the back one has a slot, so the camera can be tipped 6 degrees up or down
+  sketch screws_plan on xy(z0 + plate_t) { screws = circle(d: 3.4, center: [-26.5, 0]) + slot(from: [1.5, -3], to: [1.5, 3], width: 3.4) }
+  screw_holes = cut(screws_plan)
+  frame pivot = place(origin: [-26.5, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_seat = place(origin: [back + 1, cy, cz], z: [1, 0, 0], x: [0, c, s])
+  frame button_seat = place(origin: [-25, by, z0 + 27], z: [0, 0, 1])
+  frame screw_a = place(origin: [-26.5, 0, z0 + plate_t], z: [0, 0, 1])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

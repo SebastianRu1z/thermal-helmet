@@ -1,0 +1,29 @@
+partdown 2
+part "2 in SPI screen (buy)" {
+  // rough: board and picture sizes are the maker's; the thickness is guessed, and the picture may sit off the board's middle. Measure yours
+  color "#4d5a52"
+  mass 25 g
+  bought
+  designation "Waveshare 2 in LCD module, ST7789, 240 x 320, SPI"
+  param w: length = 58 in 40..95 "MEASURE screen board width"
+  param h: length = 35 in 32..70 "MEASURE screen board height"
+  param d: length = 10 in 4..25 "MEASURE screen thickness"
+  param view_w: length = 40.8 in 30..75 "MEASURE width of the lit picture"
+  param view_h: length = 30.6 in 22..56 "MEASURE height of the lit picture"
+  param screen_in: length = 0.5 in 0..4 "How far the picture is sunk in"
+  use eye = part("eye.part")
+  let cx = eye.cx
+  // placed so that its picture sits at the lens's focus
+  let back = eye.screen_y - screen_in
+  sketch glass_plan on xz(back) { outline = rect(w, h, center: [cx, -45], corner: 2) }
+  glass = extrude(glass_plan, 5)
+  sketch board_plan on xz(back + 4) { board = rect(w - 3, h - 3, center: [cx, -45], corner: 2) }
+  board = extrude(board_plan, 3)
+  // the driver board's parts on its far side
+  sketch sockets_plan on xz(back + 6) { sockets = rect(20, 14, center: [cx, -45], corner: 1) }
+  sockets = extrude(sockets_plan, d - 6)
+  sketch picture_plan on xz(back + screen_in) { picture = rect(view_w, view_h, center: [cx, -45]) }
+  picture = cut(picture_plan, depth: 3)
+  color picture.start "#7fae8a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "M5 bolt (buy)" {
+  material "304 stainless"
+  color "#b9bdc1"
+  bought
+  designation "M5 x 25 socket head bolt"
+  sketch rod_plan on xy { rod = circle(d: 5) }
+  rod = extrude(rod_plan, 25, down: true)
+  sketch head_plan on xy { head = circle(d: 8.5) }
+  head = extrude(head_plan, 5)
+  sketch key_plan on head.top { key = ngon(6, across: 4) }
+  key = cut(key_plan, depth: 2.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

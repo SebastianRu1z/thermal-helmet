@@ -1,0 +1,25 @@
+partdown 2
+part "Pocket test piece (print first)" {
+  // a 20 minute print: try this in the real pocket before printing the insert
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by laser, material "Acrylic"
+  use mount = part("shroud.part")
+  use insert = part("insert.part")
+  let hh = mount.pocket_h / 2
+  // the exact outline of the insert's plug
+  sketch plan on xy {
+    plug = polygon([[-insert.tw, hh - insert.gap], [insert.tw, hh - insert.gap], [insert.bw, -hh + insert.gap], [-insert.bw, -hh + insert.gap]], corner: 1.5)
+    tongue = rect(mount.pocket_top_w - 6, 10, center: [0, hh + mount.undercut - 0.6 - 5], corner: 1)
+    finger_hole = circle(d: 20, center: [0, -3])
+    outline = plug + tongue - finger_hole
+  }
+  // as thick as the space behind the lips, so it tests that too
+  gauge = extrude(plan, insert.latch_t)
+  sketch label on gauge.top { words = text("TOP", height: 5, font: bold, at: [0, 11], align: center) }
+  lettering = cut(label, depth: 0.6)
+  frame print_bed = place(gauge.bottom, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
