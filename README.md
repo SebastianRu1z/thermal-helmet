@@ -9,3 +9,32 @@ A cheap DIY helmet display for airsoft: a camera feeds a Raspberry Pi 4, the Pi 
 - Keep it cheap: 3D print the mounts, buy only what can't be printed
 - Fit over sealed goggles
 - Low eye strain
+
+## Current design
+![The helmet with the thermal camera, eyepiece and Pi box](cad/v3-thermal-pi/preview.png)
+
+Thermal camera (USB) -> Raspberry Pi 4 -> 2 inch screen and lens in front of the right eye. The eyepiece can sit in front of the eye, sit raised so you glance up at it, or flip out of the way.
+
+| Folder | What's in it |
+|---|---|
+| [`docs`](docs) | Decisions, wiring and next steps |
+| [`cad`](cad) | The 3D models, v1 to v3 |
+| [`ai`](ai) | Person finder for normal and infrared video, with test results |
+| [`research`](research) | Notes and prices from December 2026 |
+
+## Parts
+| Part | Price seen |
+|---|---|
+| Topdon TC001 thermal camera, open box | $115 |
+| Raspberry Pi 4 | free |
+| 2 inch ST7789 SPI screen | $13.49 |
+| Fresnel lens, 50 x 50 mm, 50 mm focal length | $6.91 |
+| Printed parts, screws, cables, power bank | not counted |
+
+## Safety
+- Always wear the sealed goggles your field requires. The eyepiece is not eye protection.
+- Nothing here has been strength tested. Have someone qualified check it before anyone wears it.
+- A Fresnel lens can focus sunlight, so cap it when it isn't in use.
+
+## Credits
+Research, code and CAD were made with help from Claude. The AI is based on YOLO26n by Ultralytics, whose models are licensed under AGPL-3.0.
