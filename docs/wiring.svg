@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1180" width="1500" height="1180"><rect width="1500" height="1180" fill="#fff"/>
+<text x="40" y="56" font-size="34" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Thermal helmet wiring</text>
+<text x="40" y="92" font-size="20" fill="#4a5666" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >Hold the Pi with its USB sockets at the bottom. Pin 1 is then the top left pin. Turn everything off before you wire it.</text>
+<rect x="500" y="130" width="330" height="850" rx="14" fill="#e9f5ec" stroke="#2f8f57" stroke-width="3"/>
+<text x="665" y="168" font-size="24" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Raspberry Pi 4</text>
+<rect x="595" y="185" width="140" height="614" rx="8" fill="#26303b" stroke="#26303b" stroke-width="3"/>
+<circle cx="630" cy="215" r="15" fill="#d63b3b" stroke="#fff" stroke-width="3"/>
+<text x="630" y="221" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">1</text>
+<circle cx="700" cy="215" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="221" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >2</text>
+<circle cx="630" cy="261" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="630" y="267" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >3</text>
+<circle cx="700" cy="261" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="267" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >4</text>
+<circle cx="630" cy="307" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="630" y="313" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >5</text>
+<circle cx="700" cy="307" r="15" fill="#222" stroke="#fff" stroke-width="3"/>
+<text x="700" y="313" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">6</text>
+<circle cx="630" cy="353" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="630" y="359" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >7</text>
+<circle cx="700" cy="353" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="359" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >8</text>
+<circle cx="630" cy="399" r="15" fill="#222" stroke="#fff" stroke-width="3"/>
+<text x="630" y="405" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">9</text>
+<circle cx="700" cy="399" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="405" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >10</text>
+<circle cx="630" cy="445" r="15" fill="#7a4fc9" stroke="#fff" stroke-width="3"/>
+<text x="630" y="451" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">11</text>
+<circle cx="700" cy="445" r="15" fill="#8a8f98" stroke="#fff" stroke-width="3"/>
+<text x="700" y="451" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">12</text>
+<circle cx="630" cy="491" r="15" fill="#b36b00" stroke="#fff" stroke-width="3"/>
+<text x="630" y="497" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">13</text>
+<circle cx="700" cy="491" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="497" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >14</text>
+<circle cx="630" cy="537" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="630" y="543" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >15</text>
+<circle cx="700" cy="537" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="543" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >16</text>
+<circle cx="630" cy="583" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="630" y="589" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >17</text>
+<circle cx="700" cy="583" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="589" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >18</text>
+<circle cx="630" cy="629" r="15" fill="#1f77d0" stroke="#fff" stroke-width="3"/>
+<text x="630" y="635" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">19</text>
+<circle cx="700" cy="629" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="635" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >20</text>
+<circle cx="630" cy="675" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="630" y="681" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >21</text>
+<circle cx="700" cy="675" r="15" fill="#c2408f" stroke="#fff" stroke-width="3"/>
+<text x="700" y="681" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">22</text>
+<circle cx="630" cy="721" r="15" fill="#159a8c" stroke="#fff" stroke-width="3"/>
+<text x="630" y="727" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">23</text>
+<circle cx="700" cy="721" r="15" fill="#d9780f" stroke="#fff" stroke-width="3"/>
+<text x="700" y="727" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">24</text>
+<circle cx="630" cy="767" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="630" y="773" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >25</text>
+<circle cx="700" cy="767" r="15" fill="#59636f" stroke="#7d8794" stroke-width="1"/>
+<text x="700" y="773" font-size="15" fill="#aab2bd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >26</text>
+<text x="665" y="823" font-size="15" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >14 more pins below, not used</text>
+<rect x="520" y="905" width="90" height="58" rx="6" fill="#c9d2dc" stroke="#66717e" stroke-width="3"/>
+<text x="565" y="930" font-size="15" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >USB-A</text>
+<text x="565" y="950" font-size="13" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >any one</text>
+<rect x="720" y="905" width="90" height="58" rx="6" fill="#c9d2dc" stroke="#66717e" stroke-width="3"/>
+<text x="765" y="930" font-size="15" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >USB-C</text>
+<text x="765" y="950" font-size="13" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >power in</text>
+<rect x="1130" y="170" width="330" height="690" rx="14" fill="#eaf1fb" stroke="#2c62b5" stroke-width="3"/>
+<text x="1295" y="208" font-size="24" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Eyepiece screen</text>
+<text x="1295" y="236" font-size="16" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >Waveshare 2 inch, ST7789</text>
+<polyline points="630,215 652,238 880,238 1040,290 1150,290" fill="none" stroke="#fff" stroke-width="9"/><polyline points="630,215 652,238 880,238 1040,290 1150,290" fill="none" stroke="#d63b3b" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="290" r="12" fill="#d63b3b"/>
+<text x="1185" y="298" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">VCC</text>
+<text x="1445" y="297" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 1  (3.3 V)</text>
+<polyline points="700,307 880,307 1040,362 1150,362" fill="none" stroke="#fff" stroke-width="9"/><polyline points="700,307 880,307 1040,362 1150,362" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="362" r="12" fill="#222"/>
+<text x="1185" y="370" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">GND</text>
+<text x="1445" y="369" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 6  (ground)</text>
+<polyline points="700,445 880,445 1040,434 1150,434" fill="none" stroke="#fff" stroke-width="9"/><polyline points="700,445 880,445 1040,434 1150,434" fill="none" stroke="#8a8f98" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="434" r="12" fill="#8a8f98"/>
+<text x="1185" y="442" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">BL</text>
+<text x="1445" y="441" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 12  (GPIO 18)</text>
+<polyline points="630,491 652,514 880,514 1040,506 1150,506" fill="none" stroke="#fff" stroke-width="9"/><polyline points="630,491 652,514 880,514 1040,506 1150,506" fill="none" stroke="#b36b00" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="506" r="12" fill="#b36b00"/>
+<text x="1185" y="514" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">RST</text>
+<text x="1445" y="513" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 13  (GPIO 27)</text>
+<polyline points="630,629 652,652 880,652 1040,578 1150,578" fill="none" stroke="#fff" stroke-width="9"/><polyline points="630,629 652,652 880,652 1040,578 1150,578" fill="none" stroke="#1f77d0" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="578" r="12" fill="#1f77d0"/>
+<text x="1185" y="586" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">DIN</text>
+<text x="1445" y="585" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 19  (GPIO 10)</text>
+<polyline points="700,675 880,675 1040,650 1150,650" fill="none" stroke="#fff" stroke-width="9"/><polyline points="700,675 880,675 1040,650 1150,650" fill="none" stroke="#c2408f" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="650" r="12" fill="#c2408f"/>
+<text x="1185" y="658" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">DC</text>
+<text x="1445" y="657" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 22  (GPIO 25)</text>
+<polyline points="700,721 880,721 1040,722 1150,722" fill="none" stroke="#fff" stroke-width="9"/><polyline points="700,721 880,721 1040,722 1150,722" fill="none" stroke="#d9780f" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="722" r="12" fill="#d9780f"/>
+<text x="1185" y="730" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">CS</text>
+<text x="1445" y="729" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 24  (GPIO 8)</text>
+<polyline points="630,721 652,744 880,744 1040,794 1150,794" fill="none" stroke="#fff" stroke-width="9"/><polyline points="630,721 652,744 880,744 1040,794 1150,794" fill="none" stroke="#159a8c" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="794" r="12" fill="#159a8c"/>
+<text x="1185" y="802" font-size="24" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">CLK</text>
+<text x="1445" y="801" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 23  (GPIO 11)</text>
+<circle cx="630" cy="215" r="15" fill="#d63b3b" stroke="#fff" stroke-width="3"/>
+<text x="630" y="221" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">1</text>
+<circle cx="700" cy="307" r="15" fill="#222" stroke="#fff" stroke-width="3"/>
+<text x="700" y="313" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">6</text>
+<circle cx="630" cy="399" r="15" fill="#222" stroke="#fff" stroke-width="3"/>
+<text x="630" y="405" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">9</text>
+<circle cx="630" cy="445" r="15" fill="#7a4fc9" stroke="#fff" stroke-width="3"/>
+<text x="630" y="451" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">11</text>
+<circle cx="700" cy="445" r="15" fill="#8a8f98" stroke="#fff" stroke-width="3"/>
+<text x="700" y="451" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">12</text>
+<circle cx="630" cy="491" r="15" fill="#b36b00" stroke="#fff" stroke-width="3"/>
+<text x="630" y="497" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">13</text>
+<circle cx="630" cy="629" r="15" fill="#1f77d0" stroke="#fff" stroke-width="3"/>
+<text x="630" y="635" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">19</text>
+<circle cx="700" cy="675" r="15" fill="#c2408f" stroke="#fff" stroke-width="3"/>
+<text x="700" y="681" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">22</text>
+<circle cx="630" cy="721" r="15" fill="#159a8c" stroke="#fff" stroke-width="3"/>
+<text x="630" y="727" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">23</text>
+<circle cx="700" cy="721" r="15" fill="#d9780f" stroke="#fff" stroke-width="3"/>
+<text x="700" y="727" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">24</text>
+<text x="1295" y="900" font-size="16" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >Match wires by NAME. Your board may</text>
+<text x="1295" y="922" font-size="16" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >list its pins in a different order.</text>
+<rect x="40" y="360" width="330" height="170" rx="14" fill="#f1ecfb" stroke="#7a4fc9" stroke-width="3"/>
+<text x="205" y="398" font-size="24" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">AI button</text>
+<text x="205" y="426" font-size="16" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >boxes on / off</text>
+<polyline points="630,399 560,399 440,455 355,455" fill="none" stroke="#222" stroke-width="5"/><circle cx="345" cy="455" r="12" fill="#222"/>
+<text x="322" y="462" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 9  (ground)</text>
+<circle cx="630" cy="399" r="15" fill="#222" stroke="#fff" stroke-width="3"/>
+<text x="630" y="405" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">9</text>
+<polyline points="630,445 560,445 440,500 355,500" fill="none" stroke="#7a4fc9" stroke-width="5"/><circle cx="345" cy="500" r="12" fill="#7a4fc9"/>
+<text x="322" y="507" font-size="17" fill="#4a5666" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" >pin 11  (GPIO 17)</text>
+<circle cx="630" cy="445" r="15" fill="#7a4fc9" stroke="#fff" stroke-width="3"/>
+<text x="630" y="451" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">11</text>
+<rect x="40" y="640" width="330" height="200" rx="14" fill="#fdf0e4" stroke="#e8782a" stroke-width="3"/>
+<text x="205" y="680" font-size="24" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Thermal camera</text>
+<text x="205" y="708" font-size="16" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >Topdon TC001</text>
+<text x="205" y="748" font-size="17" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >Cable: USB-C socket on one</text>
+<text x="205" y="771" font-size="17" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >end, USB-A plug on the other.</text>
+<text x="205" y="806" font-size="16" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >It carries power and picture.</text>
+<polyline points="370,740 440,740 440,934 520,934" fill="none" stroke="#e8782a" stroke-width="9" stroke-linejoin="round"/>
+<rect x="500" y="1050" width="330" height="90" rx="14" fill="#fdeaea" stroke="#d63b3b" stroke-width="3"/>
+<text x="665" y="1088" font-size="22" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Power bank, 5 V 3 A</text>
+<text x="665" y="1116" font-size="16" fill="#4a5666" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" >the only battery</text>
+<polyline points="765,1050 765,963" fill="none" stroke="#d63b3b" stroke-width="9"/>
+<text x="40" y="1010" font-size="20" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Before you plug it in</text>
+<text x="40" y="1042" font-size="17" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >1. VCC goes to pin 1 (3.3 V), never pins 2 or 4.</text>
+<text x="40" y="1072" font-size="17" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >2. No bare wires touching each other.</text>
+<text x="40" y="1102" font-size="17" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >3. The camera is not in the USB-C socket.</text>
+<text x="890" y="1010" font-size="20" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">The screen wires are the weak spot (about 60 cm)</text>
+<text x="890" y="1042" font-size="17" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >Test on a table first. If the picture sparkles or tears,</text>
+<text x="890" y="1072" font-size="17" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >run it slower:  ./run_on_pi.sh --mhz 12</text>
+<text x="890" y="1102" font-size="17" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >Still bad: use shorter wires, or ribbon cable with</text>
+<text x="890" y="1132" font-size="17" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >a ground wire next to CLK and DIN.</text>
+</svg>
