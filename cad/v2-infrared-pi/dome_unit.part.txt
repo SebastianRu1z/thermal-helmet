@@ -1,0 +1,6 @@
+partdown 2
+part "Round dome" {
+  // rough: a plain round dome that the helmet stand-in is stretched from
+  sketch half on xz { quarter = path([0, 0], line([100, 0]), arc([0, 100], center: [0, 0], way: ccw)) }
+  dome = revolve(half, axis: y)
+}

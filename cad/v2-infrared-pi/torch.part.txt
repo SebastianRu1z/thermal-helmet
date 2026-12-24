@@ -1,0 +1,16 @@
+partdown 2
+part "850 nm torch (buy)" {
+  // rough: a typical one-cell zoom torch
+  color "#70757a"
+  mass 140 g
+  bought
+  designation "850 nm infrared torch, about 28 mm wide"
+  param d: length = 28 in 20..35 "MEASURE torch width where it is held"
+  let z0 = 0
+  sketch half on yz { slice = polygon([[-95, z0], [-95, z0 + d / 2 + 4], [-66, z0 + d / 2 + 4], [-58, z0 + d / 2], [40, z0 + d / 2], [40, z0]]) }
+  body = revolve(half, axis: x, at: z0)
+  sketch lens_plan on body.front { window = circle(d: d - 2, center: [0, z0]) }
+  window = cut(lens_plan, depth: 2)
+  color window.floor "#6b2f3a"
+  frame home = place(origin: [0, 0, z0], z: [-1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "25 mm strap (buy)" {
+  // rough: the webbing is drawn stiff and stops at the slots; the real one loops through and adjusts
+  material "Nylon webbing" (density: 0.001 g/mm3)
+  color "#77746a"
+  bought
+  designation "25 mm (1 in) webbing with cam or ladder buckle, 0.8 m"
+  sketch band_plan on yz(-12.5) { band = stroke([-131.57, 79.24], line([-91.07, 115.82]), spline([[-60.22, 136.99], [-25.32, 148.95], [11.28, 150.92], [47.13, 142.74], [79.8, 124.98], [107.12, 98.83], [126.9, 66.0], [131.5, 54.0]]), width: 1.4) }
+  band = extrude(band_plan, 25)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

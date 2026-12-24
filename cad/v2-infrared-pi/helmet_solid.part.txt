@@ -1,0 +1,5 @@
+partdown 2
+part "Helmet outside shape" {
+  // rough: the outside of the helmet stand-in, used to trim the front mount
+  dome = import("dome_unit.part", scale: [1.18, 1.4, 1.5])
+}

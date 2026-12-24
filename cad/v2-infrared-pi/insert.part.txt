@@ -1,0 +1,73 @@
+partdown 2
+part "Mount insert (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 6, infill: 100)
+  warning "PLA is brittle and holds the whole eyepiece up. A hard knock or a hot car could make it fail. Use PETG for real games."
+  or made by print(walls: 6, infill: 100), material "PETG"
+  or made by print(process: "SLS", walls: 5), material "PA12"
+  use mount = part("shroud.part")
+  use arm = part("arm.part")
+  param gap: length = 0.3 in 0.1..0.8 "Clearance to the pocket, each side"
+  param plate_t: length = 4 in 3..6 "Face plate thickness"
+  let hh = mount.pocket_h / 2
+  let tw = mount.pocket_top_w / 2 - gap
+  let bw = mount.pocket_bottom_w / 2 - gap
+  let deep = mount.pocket_depth
+  let slope = (bw - tw) / mount.pocket_h
+  let face = deep + 0.3
+  let latch_t = deep - mount.lip_t - 1.4
+  let front = face + plate_t
+  // why: how far the latch must rise, so its foot clears the bottom lip even while the insert hangs low to hook the top lip
+  let lift = 2 * (mount.undercut - 0.6) + 0.9
+  // the flat plate that lies over the front of the pocket, with a tail for the strap
+  sketch plate_plan on xy(face) { plate = polygon([[-20, hh + 14], [20, hh + 14], [27, hh - 2], [27, -11], [18, -18], [-18, -18], [-27, -11], [-27, hh - 2]], corner: 5) }
+  plate = extrude(plate_plan, plate_t)
+  // the plug that fills the pocket; its lower end stops short so it can be pushed up and in
+  sketch plug_plan on xy(face + 0.5) { plug = polygon([[-tw, hh - gap], [tw, hh - gap], [tw + slope * (mount.pocket_h - 3.6), -hh + 3.6], [-tw - slope * (mount.pocket_h - 3.6), -hh + 3.6]], corner: 1.5) }
+  plug = extrude(plug_plan, face - 0.5, down: true)
+  // the tongue that hooks behind the top lip
+  sketch tongue_plan on xy(1) { tongue = rect(mount.pocket_top_w - 6, 10, center: [0, hh + mount.undercut - 0.6 - 5], corner: 1) }
+  tongue = extrude(tongue_plan, latch_t)
+  // the channel that the latch slides in, open at the back and the bottom
+  sketch channel_plan on xy(1 + latch_t + 0.3) { channel = rect(80, 40 + lift, center: [0, (lift - 32.6) / 2]) }
+  channel = cut(channel_plan, depth: 20)
+  // two slots, so the latch can rise clear of the bottom lip before its screws are tightened
+  sketch slot_plan on xy(front) { slots = slot(from: [17, -5], to: [17, -4 + lift], width: 3.4) + slot(from: [-17, -5], to: [-17, -4 + lift], width: 3.4) }
+  latch_slots = cut(slot_plan)
+  // the slot for the 25 mm strap
+  sketch strap_plan on xy(front) { strap = rect(27, 4.5, center: [0, hh + 8.5], corner: 1.5) }
+  strap_slot = cut(strap_plan)
+  // three hinge fingers with the common action-camera spacing, and a pocket for the nut
+  let hy = -8
+  let hz = 23.5
+  let side_shape = formula(is: circle(d: 15, center: [hy, hz]) + polygon([[hy - 7.5, hz], [hy - 10, face + 1], [hy + 20, face + 1], [hy + 6.4, hz + 4]]))
+  sketch finger_a on yz(-7.7) { a = side_shape() }
+  finger_left = extrude(finger_a, 3)
+  sketch finger_b on yz(-1.5) { b = side_shape() }
+  finger_mid = extrude(finger_b, 3)
+  sketch finger_c on yz(4.7) { c = side_shape() }
+  finger_right = extrude(finger_c, 8)
+  // why: a chin that the arm rests on when the pod is down, meant to stop a knock swinging the pod into the goggles
+  let uv = arm.u[0] * 0.3074 + arm.u[1] * 0.9516
+  let uw = -arm.u[0] * 0.9516 + arm.u[1] * 0.3074
+  let ca = [hy + uv - 7.7 * uw, hz + uw + 7.7 * uv]
+  let cb = [hy + 26 * uv - 7.7 * uw, hz + 26 * uw + 7.7 * uv]
+  sketch chin_plan on yz(-7.7) { chin = polygon([[ca[0], face + 2], ca, cb, [cb[0] + 1, front - 0.5], [-hh + 4, face + 3]]) }
+  chin = extrude(chin_plan, 15.4)
+  // the chin is wider than the hinge below the bolt head, for strength
+  let cm = [hy + 6 * uv - 7.7 * uw, hz + 6 * uw + 7.7 * uv]
+  sketch cheeks_plan on yz(-11) { chin_wide = polygon([[-9, face + 2], cm, cb, [cb[0] + 1, front - 0.5], [-hh + 4, face + 3]]) }
+  chin_sides = extrude(cheeks_plan, 23.7)
+  sketch bolt_plan on yz(0) { bolt = circle(d: 5.2, center: [hy, hz]) }
+  bolt_hole = cut(bolt_plan)
+  sketch nut_plan on yz(12.7) { nut = ngon(6, across: 8.2, center: [hy, hz]) }
+  nut_pocket = cut(nut_plan, depth: 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hinge = place(origin: [0, hy, hz], z: [-1, 0, 0], x: [0, 0.3074, -0.9516])
+  frame bolt_seat = place(origin: [-7.7, hy, hz], z: [-1, 0, 0])
+  frame nut_seat = place(origin: [7.7, hy, hz], z: [1, 0, 0])
+  frame print_bed = place(plate.left, at: [0, 0])
+  frame latch_screws = place(origin: [17, -4, front], z: [0, 0, 1])
+  frame latch_screws_left = place(origin: [-17, -4, front], z: [0, 0, 1])
+}

@@ -1,0 +1,22 @@
+partdown 2
+part "Camera back plate (print)" {
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 3, infill: 40)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 3, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use m = part("camera_mount.part")
+  // closes the camera's box; a strip of foam between it and the camera takes up the slack
+  sketch plan on yz(m.back - 2.5) { plate = rect(m.tall, m.wide, center: [m.cy, m.cz], corner: 5, turn: m.lean) + circle(d: 9, center: m.top_ear) + circle(d: 9, center: m.side_ear) + rect(8, 9, center: [m.cy + m.c * (m.tall / 2 - 1.5), m.cz + m.s * (m.tall / 2 - 1.5)], turn: m.lean) + rect(9, 8, center: [m.cy - m.s * (m.wide / 2 - 1.5) - 20 * m.c, m.cz + m.c * (m.wide / 2 - 1.5) - 20 * m.s], turn: m.lean) }
+  plate = extrude(plan, 2.5)
+  // clears the mount's own plate
+  sketch notch_plan on yz(m.back - 3) { notch = rect(26, 14, center: [m.ry - 9, m.z0]) }
+  notch = cut(notch_plan, depth: 9, both: true)
+  sketch holes_plan on yz(m.back - 3) { holes = repeat(circle(d: 3.4), at: [m.top_ear, m.side_ear]) }
+  holes = cut(holes_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_a = place(origin: [m.back - 2.5, m.top_ear[0], m.top_ear[1]], z: [-1, 0, 0])
+  frame screw_b = place(origin: [m.back - 2.5, m.side_ear[0], m.side_ear[1]], z: [-1, 0, 0])
+  frame print_bed = place(plate.left, at: [-m.cy, m.cz])
+}

@@ -1,0 +1,90 @@
+partdown 2
+part "Eye pod (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 3, infill: 20)
+  warning "The screen warms this a little, and the sun more. PLA softens at about 55 to 60 C. PETG is meant to cope better."
+  or made by print(walls: 3, infill: 20), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use cam = part("screen.part")
+  use eye = part("eye.part")
+  param gap: length = 0.6 in 0.3..1.5 "Room round the screen"
+  param wall: length = 3 in 2..4 "Wall thickness"
+  // the lens tube, 3 thick round the lens
+  let tube_d = eye.lens_d + 6
+  let cx = cam.cx
+  let cz = -45
+  let back = cam.back
+  // the back of the lens tube; a soft cap adds 2 mm toward the eye
+  let rear = eye.rear
+  let bw = cam.w + 2 * (gap + wall)
+  let bh = cam.h + 2 * (gap + wall)
+  // the space beyond the screen is for its plugs
+  param plug_room: length = 12 in 8..40 "Room for wires beyond the screen"
+  let front = back + max(cam.d + plug_room, 30)
+  let roof = cz + bh / 2
+  // the box round the screen
+  sketch box_plan on xz(back - 1) { box = rect(bw, bh, center: [cx, cz], corner: 8) }
+  box = extrude(box_plan, front - back + 1)
+  // it narrows toward the eye
+  sketch wide on xz(back - 1) { wide_shape = rect(bw, bh, center: [cx, cz], corner: 8) }
+  sketch narrow on xz(rear + 37) { narrow_shape = circle(d: tube_d + 8, center: [cx, cz]) }
+  taper = loft([wide, narrow])
+  // the barrel that the lens tube slides into, or pulls out of
+  sketch barrel_plan on xz(rear + 14) { barrel = circle(d: tube_d + 8, center: [cx, cz]) }
+  barrel = extrude(barrel_plan, 24)
+  soft_end = fillet(edges(barrel.back, barrel.sides), 1.5)
+  // a thick spot on the outer side for the focus screw
+  sketch lock_plan on xy(cz - 6) { lock = polygon([[cx - tube_d / 2 - 3, -rear - 48], [cx - tube_d / 2 - 11, -rear - 36], [cx - tube_d / 2 - 11, -rear - 14], [cx - tube_d / 2 - 1, -rear - 14], [cx - tube_d / 2 - 1, -rear - 48]], corner: 1.2) }
+  lock_boss = extrude(lock_plan, 12)
+  // two ribs, top and bottom, for the front frame's screws
+  sketch ribs_plan on yz(cx - 4.5) { ribs = polygon([[-front, roof - 1], [-front, roof + 3], [-front + 14, roof + 3], [-front + 18, roof - 1]]) + polygon([[-front, roof - bh + 1], [-front, roof - bh - 3], [-front + 14, roof - bh - 3], [-front + 18, roof - bh + 1]]) }
+  ribs = extrude(ribs_plan, 9)
+  // why: a tapered socket for the saddle. A snag or side knock is meant to slide the pod off it, but a push toward the face can't
+  let sx = -8
+  let ys = -back + 0.5
+  // high enough that the round barrel clears the saddle as the pod slides off
+  let deck = max(roof, cz + tube_d / 2 + 6.5)
+  sketch block_plan on xy(roof - 9) { block = rect(52, front - back + 0.5, center: [sx, -(front + back - 0.5) / 2]) }
+  socket_block = extrude(block_plan, deck - roof + 14)
+  sketch socket_low on xy(deck) { low = polygon([[sx - 21.9, ys + 1], [sx + 21.9, ys + 1], [sx + 6.03, ys - 26.5], [sx - 6.03, ys - 26.5]]) }
+  sketch socket_high on xy(deck + 5.2) { high = polygon([[sx - 19.25, ys + 1], [sx + 19.25, ys + 1], [sx + 3.38, ys - 26.5], [sx - 3.38, ys - 26.5]]) }
+  socket = cut(loft: [socket_low, socket_high])
+  // two hooks that the rubber bands pull on
+  sketch hooks_plan on yz(sx - 26) { hook = polygon([[-front, deck + 3], [-front, deck + 5.5], [-front + 3, deck + 8], [-front + 3, deck + 11], [-front, deck + 11], [-front, deck + 14], [-front + 8, deck + 14], [-front + 10, deck + 3]]) }
+  hook_left = extrude(hooks_plan, 6)
+  sketch hooks_right on yz(sx + 20) { hook = polygon([[-front, deck + 3], [-front, deck + 5.5], [-front + 3, deck + 8], [-front + 3, deck + 11], [-front, deck + 11], [-front, deck + 14], [-front + 8, deck + 14], [-front + 10, deck + 3]]) }
+  hook_right = extrude(hooks_right, 6)
+  // an eye for the catch cord, which ties to the helmet strap
+  sketch eye_plan on xy(deck - 4) { eye = polygon([[sx + 25, -front + 1], [sx + 25, -back - 8], [sx + 34, -back - 8], [sx + 34, -front + 10]]) - circle(d: 4, center: [sx + 29.5, -back - 13]) }
+  cord_eye = extrude(eye_plan, 6)
+  // the screen slides in from the front
+  sketch pocket_plan on xz(front) { pocket = rect(cam.w + 2 * gap, cam.h + 2 * gap, center: [cx, cz], corner: 4) }
+  pocket = cut(pocket_plan, depth: front - back)
+  // the dark tunnel from the screen to the lens; the ledge it leaves is what the screen's glass rests on
+  sketch throat_wide on xz(back + 0.5) { throat_a = rect(cam.view_w + 2, cam.view_h + 2, center: [cx, cz], corner: 4) }
+  sketch throat_narrow on xz(rear + 37) { throat_b = circle(d: tube_d + 0.6, center: [cx, cz]) }
+  throat = cut(loft: [throat_wide, throat_narrow])
+  sketch bore_plan on xz(rear + 38) { bore = circle(d: tube_d + 0.6, center: [cx, cz]) }
+  bore = cut(bore_plan, depth: 40)
+  // openings for the video and power cables
+  sketch sides_plan on yz(cx) { side_window = rect(20, cam.h - 18, center: [-back - 18, cz], corner: 6) }
+  side_windows = cut(sides_plan)
+  sketch floor_plan on xy(cz) { floor_window = rect(cam.w - 28, 14, center: [cx, -back - 18], corner: 6) }
+  floor_window = cut(floor_plan, depth: 60)
+  // two holes for the front frame's screws, which cut their own thread
+  sketch pilots_plan on xz(front) { pilots = repeat(circle(d: 2.6), at: [[cx, roof], [cx, roof - bh]]) }
+  pilots = cut(pilots_plan, depth: 11)
+  // the focus screw cuts its own thread here and presses in the tube's groove
+  sketch lock_hole_plan on yz(cx - 15) { lock_hole = circle(d: 2.6, center: [-rear - 20, cz]) }
+  lock_hole = cut(lock_hole_plan, depth: 60)
+  // where the saddle's hinge sits above this pod
+  let hn = back + 8
+  let hz = deck + 17.3
+  frame lock_seat = place(origin: [cx - tube_d / 2 - 11, -rear - 20, cz], z: [-1, 0, 0])
+  frame focus = place(origin: [cx, 0, cz], z: [0, 1, 0], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame rim_seat = place(origin: [cx, -rear - 14, cz], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(box.front, at: [cx, cz])
+}

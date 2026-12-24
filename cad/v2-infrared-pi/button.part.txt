@@ -1,0 +1,15 @@
+partdown 2
+part "Mode button (buy)" {
+  // rough: a common small panel button
+  color "#b4513a"
+  mass 6 g
+  bought
+  designation "12 mm momentary push button, panel mount"
+  sketch cap_plan on xy { cap = circle(d: 14) }
+  cap = extrude(cap_plan, 2)
+  sketch plunger_plan on cap.top { plunger = circle(d: 8) }
+  plunger = extrude(plunger_plan, 3)
+  sketch body_plan on xy { body = circle(d: 11.8) }
+  body = extrude(body_plan, 18, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,58 @@
+partdown 2
+part "Rear box for Pi and battery (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 4, infill: 25)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 4, infill: 25), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use bank = part("bank.part")
+  param shell_t: length = 9 in 4..16 "MEASURE helmet rim thickness"
+  param foam: length = 3 in 1..6 "Foam between tray and helmet"
+  param back_r: length = 100 in 80..140 "How round the back of the helmet is"
+  let axis_y = 140 - back_r
+  let t = 5
+  let lip = 140 - shell_t - 3
+  let y0 = 140 + foam
+  // a hook under the back rim, curved round the helmet
+  sketch hook_plan on yz { hook = path([y0 + t, -6], line([lip - 3, -6]), line([lip - 3, 10]), line([lip, 10]), line([lip, -2.5]), line([y0, -2.5]), line([y0, 0]), arc([125.4 + foam, 67], through: [136.4 + foam, 33.5]), line([125.4 + foam + t, 67]), arc([y0 + t, 0], through: [136.4 + foam + t, 33.5])) }
+  hook = revolve(hook_plan, axis: y, at: axis_y)
+  sketch trim_plan on xy(-20) { keep_this = rect(56, 60, center: [0, 140]) }
+  trim = cut(trim_plan, outside: true)
+  // joins the hook to the battery box
+  sketch fill_plan on yz(-28) { fill_shape = polygon([[y0 + 0.5, -6], [149, -6], [149, 44], [y0 - 5.6, 44], [y0 - 1.2, 20], [y0 + 0.5, 0]]) }
+  joiner = extrude(fill_plan, 56)
+  // one box for the battery, nearest the head, and the Pi behind it
+  let wall = 2.4
+  param pi_room: length = 28 in 18..35 "Room for the Pi, front to back"
+  param tall: length = 72 in 60..95 "Box height"
+  let bx = max(bank.w + 6, 106)
+  let y1 = 146.4
+  let bay = y1 + wall + bank.d + 1 + wall
+  let y2 = bay + pi_room + wall
+  let top = tall - 6
+  sketch box_plan on xy(-6) { box = rect(bx, y2 - y1, center: [0, (y1 + y2) / 2], corner: 5) + repeat(circle(d: 9), at: [[-bx / 2 - 2, bay], [bx / 2 + 2, bay]]) }
+  box = extrude(box_plan, tall)
+  sketch room_plan on box.top { room = rect(bank.w + 1.2, bank.d + 1, center: [0, y1 + wall + (bank.d + 1) / 2], corner: 3) }
+  room = cut(room_plan, depth: tall - 4.4)
+  sketch bay_plan on box.top { bay_shape = rect(bx - 2 * wall, pi_room, center: [0, bay + pi_room / 2], corner: 3) }
+  pi_bay = cut(bay_plan, depth: tall - 4.4)
+  // why: slits, not windows, so the Pi and battery can breathe but a 6 mm pellet should not get in
+  sketch vents_plan on xz(-y2 - 1) { vents = repeat(slot(from: [0, 12], to: [0, 48], width: 3.5), at: row(from: [-40, 0], to: [40, 0], count: 9)) }
+  back_vents = cut(vents_plan, depth: wall + 2, from: -(wall + 2))
+  sketch side_vents_plan on yz { side_vents = repeat(slot(from: [0, 12], to: [0, 44], width: 3.5), at: [[bay + 8, 0], [bay + 16, 0]]) }
+  side_vents = cut(side_vents_plan)
+  // notches in both side walls for the screen, power and button wires
+  sketch notch_plan on yz { notch = rect(14, 12, center: [bay + 12, top - 4], corner: 2) }
+  notches = cut(notch_plan)
+  // why: the camera's USB plug is longer than the gap beside the Pi, so it comes in through this wall
+  sketch usb_plan on yz(-bx / 2 + wall + 1) { usb_window = rect(18, 19, center: [bay + 14, 30], corner: 2) }
+  usb_window = cut(usb_plan, depth: wall + 3)
+  sketch pilots_plan on box.top { pilots = repeat(circle(d: 2.6), at: [[-bx / 2 - 2, bay], [bx / 2 + 2, bay]]) }
+  pilots = cut(pilots_plan, depth: 12)
+  // slot for the over-the-top strap
+  sketch strap_plan on xz(-100) { strap = rect(27, 5, center: [0, 55], corner: 1.5) }
+  strap_slot = cut(strap_plan, depth: 45)
+  frame print_bed = place(box.bottom, at: [0, -155])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

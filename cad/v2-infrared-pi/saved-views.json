@@ -1,0 +1,1 @@
+{"views": [{"name": "Cut open", "look": "right", "section": {"axis": "x", "at": 0.35}}, {"name": "Rear box inside", "look": "top", "section": {"axis": "z", "at": 0.55}}, {"name": "All apart", "explode": 0.6}]}

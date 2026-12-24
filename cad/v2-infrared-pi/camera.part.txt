@@ -1,0 +1,29 @@
+partdown 2
+part "Topdon TC001 thermal camera (bought)" {
+  // rough: the outer size is the maker's; how the 42 splits into body and plug, and where the lens sits, are guessed from photos. Measure yours
+  color "#33425f"
+  mass 30 g
+  bought
+  designation "Topdon TC001 thermal camera, USB-C"
+  param long: length = 71 in 60..80 "MEASURE camera length"
+  param body_h: length = 32 in 24..42 "MEASURE body height, without the plug"
+  param d: length = 14 in 10..20 "MEASURE camera thickness"
+  param lens_off: length = 12 in -25..25 "MEASURE lens, off the middle"
+  param plug_l: length = 10 in 6..14 "MEASURE plug length"
+  // lens side up here; x runs along the camera's length and the plug points toward -y
+  sketch plan on xy { body = rect(long, body_h, corner: 6) }
+  body = extrude(plan, d - 1)
+  sketch face_plan on body.top { face = rect(long - 5, body_h - 5, corner: 5) }
+  face = extrude(face_plan, 1)
+  color face "#5a6a8c"
+  sketch recess_plan on face.top { recess = polygon([[lens_off - 13, -7], [lens_off + 9, -7], [lens_off + 13, 7], [lens_off - 9, 7]], corner: 2) }
+  recess = cut(recess_plan, depth: 1.5)
+  color recess.floor "#23262b"
+  sketch lens_plan on recess.floor { lens = circle(d: 9, center: [lens_off, 0]) }
+  lens = extrude(lens_plan, 1.4)
+  color lens "#8b6f4a"
+  sketch plug_plan on xz(body_h / 2 - 1) { plug = rect(9, 3, center: [0, d / 2], corner: 1.4) }
+  plug = extrude(plug_plan, plug_l + 1)
+  color plug "#c9a15a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

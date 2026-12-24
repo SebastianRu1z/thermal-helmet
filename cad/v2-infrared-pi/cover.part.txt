@@ -1,0 +1,31 @@
+partdown 2
+part "Front cover (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 4, infill: 40)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use pod = part("pod.part")
+  use cam = part("screen.part")
+  param thick: length = 3 in 2..5 "Thickness"
+  // closes the front and is meant to keep pellets off the screen
+  sketch plan on xz(pod.front) {
+    edge = rect(pod.bw, pod.bh, center: [pod.cx, pod.cz], corner: 8)
+    ears = rect(9, pod.bh + 6, center: [pod.cx, pod.cz], corner: 2)
+    outline = edge + ears
+  }
+  plate = extrude(plan, thick)
+  // four posts that hold the screen's corners against its ledge, with 1.5 left for foam
+  let px = cam.w / 2 - 6
+  let pz = cam.h / 2 - 6
+  sketch posts_plan on xz(pod.front + 0.5) { posts = repeat(circle(d: 7), at: [[pod.cx - px, pod.cz - pz], [pod.cx + px, pod.cz - pz], [pod.cx - px, pod.cz + pz], [pod.cx + px, pod.cz + pz]]) }
+  posts = extrude(posts_plan, pod.front - pod.back - 7 - 1.5 + 0.5, down: true)
+  screws = hole(plate.front, at: [[pod.cx, pod.roof], [pod.cx, pod.roof - pod.bh]], d: 3.4)
+  // slits that let warm air out, too narrow for a 6 mm pellet
+  sketch vents_plan on plate.front { vents = repeat(slot(from: [0, -8], to: [0, 8], width: 3), at: row(from: [pod.cx - 18, pod.cz], to: [pod.cx + 18, pod.cz], count: 5)) }
+  vents = cut(vents_plan, depth: thick)
+  frame screw_seats = axis(screws, at: plate.front)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.front, at: [pod.cx, pod.cz])
+}
