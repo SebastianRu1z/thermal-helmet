@@ -1,0 +1,39 @@
+partdown 2
+part "Rear battery tray (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 4, infill: 25)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 4, infill: 25), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use bank = part("bank.part")
+  param shell_t: length = 9 in 4..16 "MEASURE helmet rim thickness"
+  param foam: length = 3 in 1..6 "Foam between tray and helmet"
+  param back_r: length = 100 in 80..140 "How round the back of the helmet is"
+  let axis_y = 140 - back_r
+  let t = 5
+  let lip = 140 - shell_t - 3
+  let y0 = 140 + foam
+  // a hook under the back rim, curved round the helmet
+  sketch hook_plan on yz { hook = path([y0 + t, -6], line([lip - 3, -6]), line([lip - 3, 10]), line([lip, 10]), line([lip, -2.5]), line([y0, -2.5]), line([y0, 0]), arc([125.4 + foam, 67], through: [136.4 + foam, 33.5]), line([125.4 + foam + t, 67]), arc([y0 + t, 0], through: [136.4 + foam + t, 33.5])) }
+  hook = revolve(hook_plan, axis: y, at: axis_y)
+  sketch trim_plan on xy(-20) { keep_this = rect(56, 60, center: [0, 140]) }
+  trim = cut(trim_plan, outside: true)
+  // joins the hook to the battery box
+  sketch fill_plan on yz(-28) { fill_shape = polygon([[y0 + 0.5, -6], [149, -6], [149, 44], [y0 - 5.6, 44], [y0 - 1.2, 20], [y0 + 0.5, 0]]) }
+  joiner = extrude(fill_plan, 56)
+  // the open-top battery box
+  let bx = bank.w + 6
+  sketch box_plan on xy(-6) { box = rect(bx, bank.d + 5.4, center: [0, 146.6 + (bank.d + 5.4) / 2], corner: 5) }
+  box = extrude(box_plan, 50)
+  sketch room_plan on box.top { room = rect(bank.w + 1.2, bank.d + 1, center: [0, 148.8 + (bank.d + 1) / 2], corner: 4) }
+  room = cut(room_plan, depth: 45.6)
+  // windows save plastic and let the battery cool
+  sketch window_plan on xz(-160) { windows = repeat(rect(26, 24, corner: 6), at: [[-32, 16], [0, 16], [32, 16]]) }
+  windows = cut(window_plan, depth: 60)
+  // slots for the over-the-top strap, and for a hook-and-loop tie round the battery
+  sketch strap_plan on xz(-100) { strap = rect(27, 5, center: [0, 55], corner: 1.5) + rect(22, 3.2, center: [0, 36], corner: 1.2) }
+  strap_slot = cut(strap_plan, depth: 100)
+  frame print_bed = place(box.bottom, at: [0, -155])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

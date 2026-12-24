@@ -1,0 +1,15 @@
+partdown 2
+part "Your goggles (stand-in)" {
+  // rough: full-seal goggles that you wear underneath; the pod is meant to stay clear of them
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  color "#aebfc6"
+  bought
+  designation ""
+  param front: length = 40 in 25..60 "MEASURE eye to front of goggles"
+  let f = -100 - front
+  sketch plan on xy(-80) { band = path([-80, -92], arc([80, -92], through: [0, f]), line([76, -90]), arc([-76, -90], through: [0, f + 5])) }
+  frame_body = extrude(plan, 62)
+  sketch nose_plan on xz { nose = polygon([[-17, -90], [17, -90], [6, -58], [-6, -58]], corner: 4) }
+  nose = cut(nose_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

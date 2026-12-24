@@ -1,0 +1,456 @@
+{
+ "title": "Build it",
+ "about": "Make the eyepiece, then mount it",
+ "show": "build",
+ "format": "2.126",
+ "buy": [
+  {
+   "name": "USB cable to fit your dashcam",
+   "note": "About 1 m, from the power bank at the back to the pod",
+   "count": 1
+  },
+  {
+   "name": "Rubber bands, 6 mm wide",
+   "note": "They hold the pod to its saddle. Keep spares."
+  },
+  {
+   "name": "Thin cord, 2 to 3 mm",
+   "note": "About 0.5 m, to catch the pod if it comes off"
+  },
+  {
+   "name": "Hook-and-loop strap, 20 mm wide",
+   "note": "Holds the power bank in",
+   "count": 1
+  },
+  {
+   "name": "Foam tape, 3 mm",
+   "note": "For the battery tray, and the dashcam if it rattles"
+  },
+  {
+   "name": "PLA filament",
+   "note": "Light colors stay cooler in the sun. PETG is tougher: use it for real games if you can."
+  }
+ ],
+ "tools": [
+  "Plastic pry tool",
+  "Ruler or calipers",
+  "2 mm and 4 mm hex keys",
+  "8 mm wrench",
+  "Small screwdriver",
+  "Tweezers",
+  "Safety glasses",
+  "Scissors"
+ ],
+ "before": [
+  {
+   "title": "Test the dashcam before opening it",
+   "note": "Run it from your power bank for 10 minutes.\nThe live picture must stay on, without a bad lag when you wave a hand.\nIf it fails, return it unopened."
+  },
+  {
+   "title": "Make the dashcam safe to open",
+   "note": "Unplug it, then let it run until it's flat.\nUse plastic tools only.\nIt may hold a small lithium pouch cell. Find it first, and never pry against it.\nIf the cell is dented, punctured, swollen or hot, stop. Move it outside, away from anything that burns, and don't use it."
+  },
+  {
+   "title": "Take out the dashcam's IR filter",
+   "note": "This ends any chance of a return. Wear safety glasses.\nOpen the case and unscrew the lens, counting the turns.\nLook on the back of the lens first for a small tinted square of glass. Lift it out with tweezers.\nDon't pry at the clear cover on the sensor.\nScrew the lens back the same number of turns."
+  },
+  {
+   "title": "Check it sees in the dark",
+   "note": "Set the torch to its widest beam. Never look into it: this light can harm eyes without looking bright.\nPoint it at a wall in a dark room. The wall should light up on the screen.\nTurn the camera's lens until the picture is sharp, then close the case."
+  },
+  {
+   "title": "Run it for an hour, watched",
+   "note": "Do this after closing the case, before you ever wear it.\nSet it on something that can't burn, plugged in, and stay with it.\nIf it gets hot, swells or smells, unplug it, move it outside and don't use it."
+  },
+  {
+   "title": "Try the lens by hand",
+   "note": "Put on your full-seal airsoft goggles.\nHold the lens about {eye.screen_gap as length:0} from the screen, ringed side toward you, and look through it.\nMove it until the picture is sharp, and measure that gap. If it's more than 5 mm off, change Lens focal length first.\nThen look without the lens. If that's sharp and comfortable, you can leave out the lens and tube."
+  },
+  {
+   "title": "Measure your parts and resize the model",
+   "note": "Do this before you print the pod.\nMeasure the dashcam, how deep its screen sits, and your eye to the pod with goggles on.\nMeasure the front mount's pocket, a side rail's groove, the torch and the power bank too.\nIn Parts, type your sizes over those marked MEASURE. The mount and rail sizes are only guesses from a photo."
+  },
+  {
+   "title": "Print the two small test pieces first",
+   "note": "Print only the Pocket test piece and the Rail slide nut, in PLA.\nHook the test piece's top edge behind the pocket's top lip, TOP facing out, and swing it in.\nSlide the slide nut into the open end of the rail's groove.\nCorrect the sizes and print again until both fit. Then print the rest.\nHow strong the PLA parts really are is untested. PLA is brittle, and it softens in a hot car."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Load the dashcam into the pod",
+   "note": "Peel the film off its screen.\nSlide it in from the front, screen toward the round end, until it rests on the ledge.\nPlug in the USB cable through a side opening.",
+   "moves": [
+    {
+     "add": "dashcam",
+     "on": "pod",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the front frame",
+   "note": "The 2 screws cut their own thread, so turn them slowly and stop when snug.\nThe camera's lens must show clear in the window.\nAdd foam if the dashcam rattles, clear of its battery and vents.",
+   "moves": [
+    {
+     "add": "bezel",
+     "on": "pod",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "screws[0]",
+      "screws[1]"
+     ],
+     "on": "bezel",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stick foam on the barrel end",
+   "note": "Cut a flat ring of craft foam to cover the barrel's end, and an 11 mm strip to go round it.\nStick both on, with no hard plastic showing. Leave a gap at the thick spot on the side.\nLeave this foam on for good: it's meant to keep hard plastic off your goggles.",
+   "moves": [
+    {
+     "add": "soft_ring",
+     "on": "pod",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Drop the lens into the tube",
+   "note": "Plastic lens only, never glass.\nHold it by the edge, ringed side facing out toward your eye.\nIt sits flush on the ledge.",
+   "moves": [
+    {
+     "add": "lens",
+     "on": "tube",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Stick the foam ring over the lens",
+   "note": "Cut a flat foam ring: as wide as the tube's end, with a hole 3 mm smaller than the lens.\nStick it on so it overlaps the lens edge all round, then wrap a foam strip round the rim to grip.\nPush the lens from inside. If the foam lifts, replace it.",
+   "moves": [
+    {
+     "add": "rim",
+     "on": "tube",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the tube and focus it",
+   "note": "Line the tube's groove up with the side screw hole and slide it in.\nTurn the dashcam on. Slide the tube until the screen looks sharp with your goggles on.\nTurn the M3 screw into the groove, just until the tube stays put.",
+   "moves": [
+    {
+     "add": "tube",
+     "on": "pod",
+     "from": "+y"
+    },
+    {
+     "add": "screws[4]",
+     "on": "pod",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Test the eyepiece on the table",
+   "note": "In a dark room, hold it up to your goggles and light a wall with the torch.\nThe whole screen should be sharp. Fix it now, before you mount it.\nThen slip the Sun cap on. In sunlight the lens can burn the screen or start a fire."
+  },
+  {
+   "title": "Bolt the arm to the saddle",
+   "note": "Push an M5 bolt through from the plain side. The lock nut sits in the pocket.\nTighten until it tilts only with a firm push.",
+   "moves": [
+    {
+     "add": "arm",
+     "on": "saddle",
+     "from": "+z"
+    },
+    {
+     "add": "bolts[1]",
+     "on": "saddle",
+     "from": "-x"
+    },
+    {
+     "add": "nuts[1]",
+     "on": "saddle",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Slide the pod onto the saddle",
+   "note": "The saddle goes into the pod's socket from the eye side.\nWrap rubber bands round the hooks on both.\nPull the pod forward: it should come off with a firm tug, but not when you shake it.",
+   "moves": [
+    {
+     "add": "saddle",
+     "on": "pod",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the latch to the mount insert",
+   "note": "Press 2 M3 nuts into the back of the latch and lay it in the insert's channel.\nStart the 2 screws from the front, but leave them loose so the latch slides.",
+   "moves": [
+    {
+     "add": "latch",
+     "on": "insert",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "small_nuts[0]",
+      "small_nuts[1]"
+     ],
+     "on": "latch",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "screws[2]",
+      "screws[3]"
+     ],
+     "on": "insert",
+     "from": [
+      0,
+      -0.9516,
+      0.3074
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Lock the insert into the front mount",
+   "note": "Don't drill the helmet. Keep the bungee cords clear.\nPush the latch all the way up and hold it there.\nPush the insert straight in, then up, so its top edge hooks behind the top lip.\nPull the latch down behind the bottom lip and tighten both screws.\nTug it hard. It must not move.",
+   "moves": [
+    {
+     "add": "mount",
+     "on": "helmet",
+     "from": "-y"
+    },
+    {
+     "add": "insert",
+     "on": "mount",
+     "from": [
+      0,
+      -0.9516,
+      0.3074
+     ],
+     "slide": [
+      0,
+      -1.23,
+      -2.38
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hook on the tray and run the strap",
+   "note": "Stick foam on the tray where it touches the helmet, then hook it under the back rim.\nLoop the strap through the insert's top slot, over the helmet and through the tray's top slot.\nPull it snug.",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "helmet",
+     "from": "+y",
+     "slide": [
+      0,
+      3,
+      -11
+     ]
+    },
+    {
+     "add": "strap",
+     "on": "helmet",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the torch mount to the left rail",
+   "note": "Press 2 M3 nuts into the slide nut, and one into the torch clamp's ear.\nSlide the slide nut into the rail's groove.\nHold the mount over it and start both screws. Leave them a little loose, for aiming.",
+   "moves": [
+    {
+     "add": "rails[0]",
+     "on": "helmet",
+     "from": "+x"
+    },
+    {
+     "add": "rails[1]",
+     "on": "helmet",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "small_nuts[3]",
+      "small_nuts[4]"
+     ],
+     "on": "rail_nut",
+     "from": [
+      -0.9348,
+      0,
+      -0.3551
+     ]
+    },
+    {
+     "add": "rail_nut",
+     "on": "rails[0]",
+     "from": "-y"
+    },
+    {
+     "add": "small_nuts[2]",
+     "on": "torch_mount",
+     "from": [
+      -0.9348,
+      0,
+      -0.3551
+     ]
+    },
+    {
+     "add": "torch_mount",
+     "on": "rails[0]",
+     "from": [
+      0.9348,
+      0,
+      0.3551
+     ]
+    },
+    {
+     "add": [
+      "screws[6]",
+      "screws[7]"
+     ],
+     "on": "torch_mount",
+     "from": [
+      0.9348,
+      0,
+      0.3551
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the torch in, battery out",
+   "note": "Take the torch's battery out first.\nSlide it in tail first, so the light faces forward.\nTighten the clamp's screw until the torch can't slide.\nTape the beam at its widest.\nLater, feel it after 10 minutes on. If it's hot, don't use it in a PLA mount.",
+   "moves": [
+    {
+     "add": "torch",
+     "on": "torch_mount",
+     "from": [
+      0.0186,
+      -0.9986,
+      -0.0489
+     ]
+    },
+    {
+     "add": "screws[5]",
+     "on": "torch_mount",
+     "from": [
+      0.9348,
+      0,
+      0.3551
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hang the eyepiece on the helmet",
+   "note": "Put the top of the arm between the insert's fingers.\nFit the last M5 bolt and lock nut.\nTighten until the pod stays up by itself when you flip it up.",
+   "moves": [
+    {
+     "add": "arm",
+     "on": "insert",
+     "from": "-y"
+    },
+    {
+     "add": "bolts[0]",
+     "on": "insert",
+     "from": "-x"
+    },
+    {
+     "add": "nuts[0]",
+     "on": "insert",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Tie the catch cord",
+   "note": "Tie it from the small eye on the pod to the strap, never to your neck.\nKeep it just long enough for the pod to flip up.\nWhen the pod is up, a rubber band from the arm's peg to the strap is a backup for the nut."
+  },
+  {
+   "title": "Tie on the sun cap",
+   "note": "Tie it to the pod's small eye with a short cord.\nKeep it over the foam eye ring whenever the pod isn't in use, even flipped up.\nNever leave the lens facing the sun. It can burn the screen or start a fire.",
+   "moves": [
+    {
+     "add": "sun_cap",
+     "on": "helmet",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Plug in the power bank",
+   "note": "Drop it into the tray and wrap the hook-and-loop strap round it.\nTape the cable along the helmet. Leave slack to flip, and let its plug pull out if the pod comes off.\nThe torch runs on its own battery.",
+   "moves": [
+    {
+     "add": "bank",
+     "on": "tray",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Shake it over a pillow",
+   "note": "Do this before you wear it.\nNothing should slip, crack or drop. Check every screw again.\nLook for cracks in the PLA before every use, and never leave it in a hot car."
+  },
+  {
+   "title": "Fit it over your goggles",
+   "note": "Wear full-seal goggles rated for airsoft, every time. This eyepiece does not protect your eyes.\nWith the lights on, flip the pod down. It must not touch the goggles, even if you push it.\nIf it touches, don't use it: raise the eye-to-pod size and print the pod again.\nAim the torch level and tighten its two screws.",
+   "moves": [
+    {
+     "add": [
+      "eye",
+      "goggles"
+     ],
+     "on": "helmet",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Try it slowly",
+   "note": "Fit the torch's battery with the light facing away from everyone.\nKeep it at least 2 m from any face, pets included.\nWalk a room you know with the lights on, then in the dark.\nThings look much smaller and farther away than they are, so watch for steps.\nNever drive or ride with it on.\nThe mount is not meant to survive a fall or a collision.\nKeep the test pieces, in case you change helmets.",
+   "moves": [
+    {
+     "add": "gauge",
+     "on": "helmet",
+     "from": "-z"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "strap",
+  "rim",
+  "soft_ring",
+  "latch",
+  "sun_cap"
+ ]
+}

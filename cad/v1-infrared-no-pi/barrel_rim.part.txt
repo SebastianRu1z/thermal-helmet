@@ -1,0 +1,17 @@
+partdown 2
+part "Foam barrel ring (buy foam, cut)" {
+  // why: keeps soft foam on the side facing the goggles even when the lens tube is out, so stick it on and leave it on
+  material "EVA foam" (density: 0.0001 g/mm3)
+  color "#6a6d70"
+  bought
+  designation "Sticky-back craft foam, 2 mm thick, black (same sheet)"
+  use pod = part("pod.part")
+  let r = pod.tube_d / 2 + 4
+  // y is measured from the barrel's end, toward the eye
+  sketch section on xz { ring = polygon([[r - 3.4, 0], [r - 3.4, 2], [r + 2, 2], [r + 2, -9], [r, -9], [r, 0]]) }
+  ring = revolve(section, axis: y)
+  // a gap for the thick spot that holds the focus screw
+  sketch gap_plan on xy(-9) { gap = rect(20, 14, center: [-r - 2, 0]) }
+  gap = cut(gap_plan, both: true, depth: 18.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

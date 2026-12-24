@@ -1,0 +1,31 @@
+partdown 2
+part "Your eye (stand-in)" {
+  // rough: a typical eye, shown to check the view. The sizes that set the whole eyepiece live here
+  color "#f1efe9"
+  mass 7.5 g
+  bought
+  designation ""
+  param half_ipd: length = 32 in 27..38 "MEASURE half your pupil distance"
+  param stand_off: length = 53 in 25..70 "MEASURE eye to pod, goggles on"
+  param lens_d: length = 50 in 35..60 "Lens width"
+  param focal: length = 50 in 35..80 "Lens focal length"
+  param lens_t: length = 2 in 1..12 "Lens edge thickness"
+  let cx = -half_ipd
+  let cz = -45
+  // the front of the eye is 102 forward of the helmet's middle, and the pupil sits 3 behind it
+  let pupil_y = 99
+  let rear = 102 + stand_off
+  let lens_y = rear + lens_t / 2
+  let relief = lens_y - pupil_y
+  // the screen sits just inside the focal length, so it looks about 2 m away
+  let screen_gap = focal * 2000 / (2000 + focal)
+  let screen_y = lens_y + screen_gap
+  // how much of the screen's width can be seen through the lens at once
+  let seen = focal * (lens_d - 3) / relief
+  sketch half on yz(cx) { slice = path([-78, cz], arc([-102, cz], through: [-90, cz + 12])) }
+  ball = revolve(half, axis: x, at: cz)
+  sketch iris_plan on xz(101) { iris = circle(d: 11, center: [cx, cz]) - circle(d: 5, center: [cx, cz]) }
+  iris = extrude(iris_plan, 0.9)
+  color iris.end "#5d7f95"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

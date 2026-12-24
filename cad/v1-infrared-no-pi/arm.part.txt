@@ -1,0 +1,39 @@
+partdown 2
+part "Flip arm (print)" {
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 6, infill: 100)
+  warning "PLA can crack when knocked and bend in a hot car. Use PETG for real games."
+  or made by print(walls: 6, infill: 100), material "PETG"
+  or made by print(process: "SLS", walls: 5), material "PA12"
+  use pod = part("pod.part")
+  // from the mount's hinge to the pod's hinge
+  let reach = pod.hn - 157.1
+  let drop = 48.6 - pod.hz
+  let long = sqrt(reach * reach + drop * drop)
+  let u = [-reach / long, -drop / long]
+  // two cheeks that fit between the hinge fingers
+  sketch cheek_a on yz(1.6) { a = slot(from: [0, 0], to: [-reach, -drop], width: 15) }
+  cheek_right = extrude(cheek_a, 3)
+  sketch cheek_b on yz(-4.6) { b = slot(from: [0, 0], to: [-reach, -drop], width: 15) }
+  cheek_left = extrude(cheek_b, 3)
+  // why: square heels that meet the saddle at about 6 degrees either way, so a loose tilt nut can't let the pod swing into the goggles
+  sketch heel_a on yz(1.6) { a = rect(18, 13.5, center: [-reach, -drop - 0.75]) }
+  heel_right = extrude(heel_a, 3)
+  sketch heel_b on yz(-4.6) { b = rect(18, 13.5, center: [-reach, -drop - 0.75]) }
+  heel_left = extrude(heel_b, 3)
+  // a peg for the rubber band that holds the pod up, in case the hinge nut loosens
+  let peg_at = [0.7 * long * u[0], 0.7 * long * u[1]]
+  sketch peg_plan on yz(4) { stem = circle(d: 6, center: peg_at) }
+  peg = extrude(peg_plan, 7)
+  sketch peg_cap_plan on yz(10.5) { cap = circle(d: 9, center: peg_at) }
+  peg_cap = extrude(peg_cap_plan, 2)
+  // the web that joins them, held back so the hinges can turn
+  sketch web_plan on yz(-2) { web = stroke([[9 * u[0], 9 * u[1]], [(long - 9) * u[0], (long - 9) * u[1]]], width: 9) }
+  web = extrude(web_plan, 4)
+  sketch bolts_plan on yz(0) { bolts = circle(d: 5.2) + circle(d: 5.2, center: [-reach, -drop]) }
+  bolt_holes = cut(bolts_plan)
+  frame top = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame foot = place(origin: [0, -reach, -drop], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(cheek_left.left)
+}

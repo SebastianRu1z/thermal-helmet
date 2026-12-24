@@ -1,0 +1,22 @@
+partdown 2
+part "Your side rail (sizes guessed)" {
+  // rough: only the front end shows in the photo. Measure the real groove and type the sizes in here
+  material "PA12"
+  color "#8a8370"
+  bought
+  designation ""
+  param groove_w: length = 6.5 in 3..20 "MEASURE groove opening"
+  param inner_w: length = 11 in 4..28 "MEASURE groove width inside"
+  param rail_lip: length = 2.5 in 1..6 "MEASURE rail lip thickness"
+  param inner_d: length = 4 in 2..10 "MEASURE room behind the lip"
+  param rail_h: length = 26 in 15..45 "MEASURE rail height"
+  let face = 8
+  sketch plan on xy(-16) { body = rect(105, rail_h, corner: 6) }
+  body = extrude(plan, 16 + face)
+  sketch opening_plan on xy(face) { opening = rect(120, groove_w) }
+  opening = cut(opening_plan, depth: rail_lip + 1)
+  sketch inner_plan on xy(face - rail_lip) { inner = rect(120, inner_w) }
+  inner = cut(inner_plan, depth: inner_d)
+  behind = cut(import: "helmet_solid.part", origin: place(origin: [105.7, 0, 65], z: [0.9348, 0, 0.3551], x: [0, 1, 0]))
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

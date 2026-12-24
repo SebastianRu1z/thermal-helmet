@@ -1,0 +1,46 @@
+partdown 2
+part "Torch mount (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 5, infill: 40)
+  warning "A torch that runs hot can soften PLA. Feel it after 10 minutes, and use PETG if it gets warm."
+  or made by print(walls: 5, infill: 40), material "PETG"
+  or made by print(process: "SLS", walls: 5), material "PA12"
+  use rail = part("side_rail.part")
+  use torch = part("torch.part")
+  param plate_t: length = 5.5 in 4..8 "Plate thickness"
+  let cx = -12.5
+  let z0 = rail.face + 0.3
+  let ry = rail.rail_h / 2
+  let r_in = torch.d / 2 + 0.2
+  let r_out = r_in + 3.6
+  let ty = ry + r_out + 2
+  let tz = z0 + 9
+  // lies on the outside of the rail
+  sketch plate_plan on xy(z0) { plate = rect(46, ry + 12, center: [cx, (ry - 6) / 2], corner: 4) }
+  plate = extrude(plate_plan, plate_t)
+  // the split ring round the torch, joined to the plate, with two ears for its screw
+  sketch ring_plan on yz(cx - 12) {
+    disc = circle(r: r_out, center: [ty, tz])
+    ears = rect(12, 13, center: [ty + r_out + 3, tz], corner: 1.5)
+    neck = polygon([[ry - 7, z0], [ty - 4, z0], [ty - 4, z0 + 16], [ry - 1, z0 + 16], [ry - 7, z0 + plate_t]])
+    outline = disc + ears + neck
+  }
+  ring = extrude(ring_plan, 24)
+  sketch bore_plan on yz(cx) { bore = circle(r: r_in, center: [ty, tz]) + rect(24, 2.4, center: [ty + r_in + 10, tz]) }
+  bore = cut(bore_plan)
+  let ey = ty + r_out + 5
+  sketch ear_plan on xy(tz + 20) { ear_hole = circle(d: 3.4, center: [cx, ey]) }
+  ear_hole = cut(ear_plan, depth: 40)
+  sketch ear_nut_plan on xy(tz - 3.9) { ear_nut = ngon(6, across: 5.7, center: [cx, ey]) }
+  ear_nut = cut(ear_nut_plan, depth: 5)
+  // the front screw is a pivot; the back one has a slot, so the beam can be tipped 6 degrees up or down
+  sketch screws_plan on xy(z0 + plate_t) { screws = circle(d: 3.4, center: [cx - 14, 0]) + slot(from: [cx + 14, -3], to: [cx + 14, 3], width: 3.4) }
+  screw_holes = cut(screws_plan)
+  frame pivot = place(origin: [cx - 14, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame torch_seat = place(origin: [cx, ty, tz], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_a = place(origin: [cx - 14, 0, z0 + plate_t], z: [0, 0, 1])
+  frame ear_screw = place(origin: [cx, ey, tz + 6.5], z: [0, 0, 1])
+  frame ear_nut_seat = place(origin: [cx, ey, tz - 3.9], z: [0, 0, -1])
+  frame print_bed = place(ring.left, at: [-ty, tz])
+}

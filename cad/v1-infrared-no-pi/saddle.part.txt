@@ -1,0 +1,50 @@
+partdown 2
+part "Breakaway saddle (print)" {
+  // hangs under the arm; the pod slides onto it from the front, held only by rubber bands
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 6, infill: 100)
+  warning "PLA is brittle here, at the most loaded part. Use PETG for real games."
+  or made by print(walls: 6, infill: 100), material "PETG"
+  or made by print(process: "SLS", walls: 5), material "PA12"
+  use pod = part("pod.part")
+  let r = pod.deck
+  let sx = pod.sx
+  let ys = pod.ys
+  let hn = pod.hn
+  let hz = pod.hz
+  // the tapered foot: wide at the back, narrow in front, and undercut so it can't lift out
+  sketch low on xy(r + 0.3) { low = polygon([[sx - 21, ys], [sx + 21, ys], [sx + 6, ys - 26], [sx - 6, ys - 26]]) }
+  sketch high on xy(r + 5.4) { high = polygon([[sx - 18.4, ys], [sx + 18.4, ys], [sx + 3.4, ys - 26], [sx - 3.4, ys - 26]]) }
+  foot = loft([low, high])
+  // the plate that rides on the socket's rails
+  sketch plate_plan on xy(r + 5.3) { plate = polygon([[sx - 26, ys + 9], [sx + 26, ys + 9], [sx + 26, ys - 14], [sx + 18, ys - 23], [sx - 18, ys - 23], [sx - 26, ys - 14]], corner: 1) }
+  plate = extrude(plate_plan, 3.5)
+  // two horns at the back for the other end of the rubber bands
+  let horn = formula(is: polygon([[ys + 2, r + 8], [ys + 2, r + 14], [ys + 9, r + 14], [ys + 9, r + 12], [ys + 6, r + 11], [ys + 6, r + 8]]))
+  sketch horn_a on yz(sx - 26) { a = horn() }
+  horn_left = extrude(horn_a, 6)
+  sketch horn_b on yz(sx + 20) { b = horn() }
+  horn_right = extrude(horn_b, 6)
+  // hinge fingers with the common action-camera spacing, and a pocket for the nut
+  let side_shape = formula(is: circle(d: 15, center: [-hn, hz]) + polygon([[-hn - 7.5, hz], [-hn - 10, r + 8], [-hn + 10, r + 8], [-hn + 7.5, hz]]))
+  sketch finger_a on yz(-7.7) { a = side_shape() }
+  finger_left = extrude(finger_a, 3)
+  sketch finger_b on yz(-1.5) { b = side_shape() }
+  finger_mid = extrude(finger_b, 3)
+  sketch finger_c on yz(4.7) { c = side_shape() }
+  finger_right = extrude(finger_c, 8)
+  // broad roots, so a knock can't peel the fingers off the plate as easily
+  sketch root_plan on yz(-11) { root = polygon([[-hn - 11, r + 8], [-hn + 11, r + 8], [-hn + 8, r + 12], [-hn - 8, r + 12]]) }
+  root_left = extrude(root_plan, 6.3)
+  sketch bolt_plan on yz(0) { bolt = circle(d: 5.2, center: [-hn, hz]) }
+  bolt_hole = cut(bolt_plan)
+  sketch nut_plan on yz(12.7) { nut = ngon(6, across: 8.2, center: [-hn, hz]) }
+  nut_pocket = cut(nut_plan, depth: 5)
+  frame hinge = place(origin: [0, -hn, hz], z: [-1, 0, 0], x: [0, 1, 0])
+  frame bolt_seat = place(origin: [-7.7, -hn, hz], z: [-1, 0, 0])
+  frame nut_seat = place(origin: [7.7, -hn, hz], z: [1, 0, 0])
+  // the way the pod comes off: straight forward
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(foot.bottom, at: [sx, ys - 13])
+}

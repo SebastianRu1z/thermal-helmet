@@ -1,0 +1,30 @@
+partdown 2
+part "Focus tube (print)" {
+  material "PLA"
+  color "#c2a26b"
+  made by print(walls: 4, infill: 40)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use pod = part("pod.part")
+  use eye = part("eye.part")
+  let r0 = pod.rear
+  let cx = pod.cx
+  let cz = pod.cz
+  let flange_r = pod.tube_d / 2 + 2.5
+  sketch tube_plan on xz(r0) { tube = circle(d: pod.tube_d, center: [cx, cz]) }
+  tube = extrude(tube_plan, 29)
+  // the flange that the soft cap snaps over
+  sketch flange_plan on xz(r0) { flange = circle(r: flange_r, center: [cx, cz]) }
+  flange = extrude(flange_plan, 4)
+  // the lens drops in from the eye side, flush, and rests on a ledge
+  sketch lens_plan on xz(r0 + eye.lens_t) { seat = circle(d: eye.lens_d + 0.5, center: [cx, cz]) }
+  lens_seat = cut(lens_plan, depth: 20)
+  sketch clear_plan on xz(r0) { clear = circle(d: eye.lens_d - 3, center: [cx, cz]) }
+  clear = cut(clear_plan)
+  // the lock screw's tip runs in this groove, which stops the tube falling out
+  sketch groove_plan on yz(cx - pod.tube_d / 2 + 1.3) { groove = slot(from: [-r0 - 21, cz], to: [-r0 - 14, cz], width: 3.6) }
+  groove = cut(groove_plan, depth: 10)
+  frame home = place(origin: [cx, 0, cz], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(tube.back, at: [-cx, cz])
+}

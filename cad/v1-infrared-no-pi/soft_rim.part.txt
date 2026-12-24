@@ -1,0 +1,17 @@
+partdown 2
+part "Foam eye ring (buy foam, cut)" {
+  // sticky-back craft foam: a flat ring that holds the lens in and faces the goggles, and a strip round the edge to grip while focusing
+  material "EVA foam" (density: 0.0001 g/mm3)
+  color "#6a6d70"
+  bought
+  designation "Sticky-back craft foam, 2 mm thick, black"
+  use tube = part("focus_tube.part")
+  use eye = part("eye.part")
+  let y = -tube.r0
+  let cz = eye.cz
+  let lip = cz + eye.lens_d / 2 - 1.5
+  let fr = cz + tube.flange_r
+  sketch foam_plan on yz(tube.cx) { foam = polygon([[y, lip], [y, fr], [y - 4, fr], [y - 4, fr + 2], [y + 2, fr + 2], [y + 2, lip]]) }
+  foam = revolve(foam_plan, axis: x, at: cz)
+  frame home = place(origin: [tube.cx, 0, cz], z: [0, 1, 0], x: [1, 0, 0])
+}

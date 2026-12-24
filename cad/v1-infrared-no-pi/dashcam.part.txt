@@ -1,0 +1,29 @@
+partdown 2
+part "Dashcam (buy)" {
+  // rough: sizes are from another model of the same brand. Measure yours and type them in here
+  color "#5b6066"
+  mass 95 g
+  bought
+  designation "Dashcam with 2 in screen"
+  param w: length = 88 in 60..110 "MEASURE dashcam width"
+  param h: length = 50 in 40..70 "MEASURE dashcam height"
+  param d: length = 32 in 15..40 "MEASURE dashcam thickness"
+  use eye = part("eye.part")
+  param screen_in: length = 0.5 in 0..4 "MEASURE how far the screen is sunk in"
+  let cx = eye.cx
+  // placed so that its screen sits at the lens's focus
+  let back = eye.screen_y - screen_in
+  sketch plan on xz(back) { outline = rect(w, h, center: [cx, -45], corner: 5) }
+  body = extrude(plan, d)
+  // rough: the camera lens, which may sit off centre on yours
+  sketch barrel_plan on body.front { barrel = circle(d: 24, center: [cx, -45]) }
+  barrel = extrude(barrel_plan, 7)
+  sketch glass_plan on barrel.front { glass = circle(d: 14, center: [cx, -45]) }
+  glass = cut(glass_plan, depth: 2)
+  color glass.floor "#274b6d"
+  // the 2 inch screen
+  sketch screen_plan on xz(back + screen_in) { screen = rect(40.6, 30.5, center: [cx, -45]) }
+  screen = cut(screen_plan, depth: 3)
+  color screen.start "#7fae8a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

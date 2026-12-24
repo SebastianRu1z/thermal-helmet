@@ -1,0 +1,18 @@
+partdown 2
+part "Plastic magnifier lens (buy)" {
+  // why: plastic, never glass, because it sits in front of an eye in a game with flying pellets
+  // rough: a flat Fresnel lens; only a few of its fine rings are drawn. The ringed side faces the eye
+  material "Acrylic" (density: 0.00119 g/mm3)
+  color "#bcd9e6"
+  bought
+  designation "Acrylic (not glass) Fresnel lens, {across} mm round, {focal} mm focal length"
+  use tube = part("focus_tube.part")
+  use eye = part("eye.part")
+  let across = eye.lens_d
+  let focal = eye.focal
+  sketch plan on xz(tube.r0 + 0.05) { disc = circle(d: eye.lens_d, center: [tube.cx, eye.cz]) }
+  lens = extrude(plan, eye.lens_t - 0.1)
+  sketch rings_plan on lens.back { rings = (circle(d: 8, center: [-tube.cx, eye.cz]) - circle(d: 7, center: [-tube.cx, eye.cz])) + (circle(d: 14, center: [-tube.cx, eye.cz]) - circle(d: 13, center: [-tube.cx, eye.cz])) + (circle(d: 20, center: [-tube.cx, eye.cz]) - circle(d: 19, center: [-tube.cx, eye.cz])) + (circle(d: 26, center: [-tube.cx, eye.cz]) - circle(d: 25, center: [-tube.cx, eye.cz])) + (circle(d: 32, center: [-tube.cx, eye.cz]) - circle(d: 31, center: [-tube.cx, eye.cz])) + (circle(d: 38, center: [-tube.cx, eye.cz]) - circle(d: 37, center: [-tube.cx, eye.cz])) + (circle(d: 44, center: [-tube.cx, eye.cz]) - circle(d: 43, center: [-tube.cx, eye.cz])) }
+  rings = cut(rings_plan, depth: 0.3)
+  frame home = place(origin: [tube.cx, 0, eye.cz], z: [0, 1, 0], x: [1, 0, 0])
+}

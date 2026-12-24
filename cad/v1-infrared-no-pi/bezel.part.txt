@@ -1,0 +1,23 @@
+partdown 2
+part "Front frame (print)" {
+  material "PLA"
+  color "#4a4d50"
+  made by print(walls: 4, infill: 40)
+  warning "PLA can soften in a hot car or strong sun, and dark parts heat up most. PETG is meant to cope better."
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by laser, material "Acrylic"
+  use pod = part("pod.part")
+  param thick: length = 3.5 in 2.5..5 "Thickness"
+  // holds the dashcam in; the big window leaves the camera lens clear wherever it sits
+  sketch plan on xz(pod.front) {
+    edge = rect(pod.bw, pod.bh, center: [pod.cx, pod.cz], corner: 8)
+    ears = rect(9, pod.bh + 6, center: [pod.cx, pod.cz], corner: 2)
+    window = rect(pod.bw - 20, pod.bh - 16, center: [pod.cx, pod.cz], corner: 8)
+    outline = edge + ears - window
+  }
+  plate = extrude(plan, thick)
+  screws = hole(plate.front, at: [[pod.cx, pod.roof], [pod.cx, pod.roof - pod.bh]], d: 3.4)
+  frame screw_seats = axis(screws, at: plate.front)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.back, at: [-pod.cx, pod.cz])
+}
