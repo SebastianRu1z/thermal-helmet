@@ -19,7 +19,9 @@ Thermal camera (USB) -> Raspberry Pi 4 -> 2 inch screen and lens in front of the
 |---|---|
 | [`docs`](docs) | Decisions, wiring and next steps |
 | [`cad`](cad) | The 3D models, v1 to v3 |
-| [`ai`](ai) | Person finder for normal and infrared video, with test results |
+| [`ai/thermal`](ai/thermal) | **The AI for the helmet:** thermal person finder, Pi program and test results |
+| [`ai`](ai) | The earlier person finder, for normal and infrared video |
+| [`cad/v3-thermal-pi/print`](cad/v3-thermal-pi/print) | Print files, and what to measure first |
 | [`research`](research) | Notes and prices from December 2026 |
 
 ## Parts

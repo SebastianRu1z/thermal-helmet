@@ -1,6 +1,6 @@
 # Thermal person finder
 
-Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. Training is still running: see [RESULTS.md](RESULTS.md) for the latest scores.
+Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. On real thermal photos it had never seen, the final model found 91% of people in a park, 90% indoors and 59% on a crowded street full of small, far people. Full table: [RESULTS.md](RESULTS.md).
 
 ![Boxes on pictures the AI never saw](examples.png)
 
@@ -30,4 +30,8 @@ It finds people, not opponents. It hasn't been run on a real Pi or a real TC001 
 - "Thermal Dogs and People" by Joseph Nelson on Roboflow, public domain
 - PASCAL VOC 2012 photos, turned into simulated heat pictures
 
-The pictures themselves are not in this repo.
+The pictures themselves are not in this repo. Check the license of each set before making this repo public or selling anything built with the model.
+
+## Next improvement
+
+Record a few minutes with the real TC001: people near and far, outdoors, plus scenes with nobody in them. Training on those will help more than extra rounds on the pictures above.
