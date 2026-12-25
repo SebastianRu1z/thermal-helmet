@@ -23,3 +23,20 @@ Scored at the 0.35 confidence cutoff on pictures kept out of training. **Wrong**
 - In the garden pictures some labels are on reflections in a window, which counts against the AI unfairly.
 - The best round was picked with these same tests, so the scores are slightly flattering.
 - They copy the look of the TC001, but were not taken with one, because it has not arrived. Expect different numbers on the real camera.
+
+## By distance (round 7 on the Pi size, real pictures, hot sunny street left out)
+
+| Distance | People found |
+|---|---|
+| under 10 m | 96% |
+| 10 to 20 m | 75% |
+| 20 to 30 m | 63% |
+| over 30 m | 52% (only 63 people) |
+
+Distance is worked out from how tall each person looks, for a 1.7 m person in the TC001's 42.2 degree view, so people sitting or lying down count as farther away than they are.
+
+## Which round is used, and why training stopped
+
+**Round 7 is the one on the helmet.** Rounds 8 and 9 trained on harder pictures (people faded into hot ground, people far away). They doubled the hot sunny street, from 10% to 19-22%, but found fewer people walking around and drew more wrong boxes in yards.
+
+Averaging the rounds together (5 mixes) didn't beat it either. With each version's cutoff set to allow the same number of wrong boxes, the seven versions compared averaged 63 to 65% found across the real scenes and the simulated hot day. That is a tie, so more training on these pictures won't help. Pictures from the real camera should.
