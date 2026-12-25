@@ -10,6 +10,7 @@ Scored at the 0.35 confidence cutoff on pictures kept out of training. **Wrong**
 | old infrared AI, 320 | 5% found, 0 wrong | 40% found, 10 wrong | 26% found, 0 wrong | 41% found, 4 wrong | 65% found, 2 wrong |
 | thermal round 4 | 52% found, 5 wrong | 88% found, 3 wrong | 87% found, 5 wrong | 88% found, 3 wrong | 86% found, 0 wrong |
 | thermal round 5 | 51% found, 7 wrong | 91% found, 5 wrong | 90% found, 4 wrong | 89% found, 5 wrong | 89% found, 3 wrong |
+| thermal round 6 | 64% found, 22 wrong | 91% found, 5 wrong | 89% found, 6 wrong | 88% found, 3 wrong | 92% found, 3 wrong |
 
 - Street: 58 frames from the end of a clip whose earlier part was used in training, full of small, far, overlapping people. Extra or badly placed boxes on a person are not counted as wrong there.
 - Park: 61 pictures, 43 people, plus dogs. Indoor: 348 pictures from one session.
