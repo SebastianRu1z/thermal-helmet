@@ -16,7 +16,7 @@ def tc001(g,bs,rnd,hot=.2):
     t=cv2.GaussianBlur(t,(0,0),rnd.uniform(.45,.95)); R=np.random
     t+=R.randn(H,W).astype(np.float32)*rnd.uniform(.06,.12)+R.randn(1,W).astype(np.float32)*.015
     t=np.round(t*16)/16
-    if rnd.random()<.7: return to_grey(t,4.,real=True)
+    if rnd.random()<.88: return to_grey(t,4.,real=True)
     y=(t-t.min())/max(float(np.percentile(t,99.8)-t.min()),4)                         # the camera's own sharpened picture
     y=y+(y-cv2.GaussianBlur(y,(0,0),1.3))*rnd.uniform(.8,1.8); y=np.clip(y,0,1)**rnd.uniform(.9,1.25)*225+12
     return to_grey(y.astype(np.float32))
