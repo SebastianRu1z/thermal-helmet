@@ -14,6 +14,7 @@ Scored at the 0.35 confidence cutoff on pictures kept out of training. **Wrong**
 | round 7 on the Pi, 320x416 | 54% found, 9 wrong | 88% found, 10 wrong | 90% found, 8 wrong | 89% found, 5 wrong | 90% found, 7 wrong | 83% found, 5 wrong | 10% found, 17 wrong | 74% found, 14 wrong |
 | round 7 on the Pi, 256x320 | 47% found, 10 wrong | 88% found, 13 wrong | 90% found, 7 wrong | 89% found, 5 wrong | 88% found, 4 wrong | 81% found, 8 wrong | 7% found, 44 wrong | 71% found, 10 wrong |
 | thermal round 8 | 56% found, 12 wrong | 84% found, 8 wrong | 88% found, 6 wrong | 88% found, 7 wrong | 87% found, 6 wrong | 86% found, 12 wrong | 19% found, 7 wrong | 70% found, 12 wrong |
+| thermal round 9 | 58% found, 17 wrong | 84% found, 8 wrong | 91% found, 12 wrong | 88% found, 6 wrong | 86% found, 7 wrong | 86% found, 46 wrong | 22% found, 11 wrong | 69% found, 9 wrong |
 
 - Street: 58 frames from the end of a clip whose earlier part was used in training, full of small, far, overlapping people. Extra or badly placed boxes on a person are not counted as wrong there.
 - Park: 61 pictures, 43 people, plus dogs. Indoor: 348 pictures from one session.
