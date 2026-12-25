@@ -227,14 +227,58 @@ def ai_size(args):
     return size[::-1] if args.rotate in (90, 270) else size
 
 
+PI_SHAPES = ((320, 416), (256, 320), (416, 320), (320, 256))   # height, width; the last two are for a turned picture
+
+
 def export(args):
-    """Make the faster NCNN copy of the model that the Pi uses. Its input shape is fixed from then on."""
+    """On a laptop, after training: make the small copies of the AI that the Pi runs. The Pi never needs this."""
+    import shutil
+    import tempfile
     from ultralytics import YOLO
-    model = str(args.model).rstrip("/")
-    if model.endswith("_ncnn_model"):
-        model = model[:-len("_ncnn_model")] + ".pt"
-    print(f"Exporting {model} at {ai_size(args)} (height, width)...", flush=True)
-    YOLO(model, task="detect").export(format="ncnn", imgsz=ai_size(args))
+    for h, w in PI_SHAPES:
+        with tempfile.TemporaryDirectory() as folder:
+            shutil.copy(args.model, folder + "/m.pt")
+            YOLO(folder + "/m.pt", task="detect").export(format="ncnn", imgsz=[h, w], half=True)
+            target = HERE / "pi_model" / f"{h}x{w}"
+            target.mkdir(parents=True, exist_ok=True)
+            for name in ("model.ncnn.param", "model.ncnn.bin"):
+                shutil.copy(f"{folder}/m_ncnn_model/{name}", target / name)
+
+
+class PiModel:
+    """The AI on the Pi. It uses only the small ncnn library, because torch is huge and crashes on some Pi 4s."""
+
+    def __init__(self, shape, conf):
+        import ncnn
+        folder = HERE / "pi_model" / f"{shape[0]}x{shape[1]}"
+        if not folder.exists():
+            made = ", ".join(sorted(f.name.replace("x", ",") for f in (HERE / "pi_model").glob("*x*")))
+            raise FileNotFoundError(f"There is no Pi copy of the AI for size {shape[0]},{shape[1]}. Choose from: {made}")
+        self.ncnn, self.shape, self.conf, self.net = ncnn, shape, conf, ncnn.Net()
+        self.net.opt.num_threads = min(3, os.cpu_count() or 1)    # leave one core for the video
+        self.net.load_param(str(folder / "model.ncnn.param"))
+        self.net.load_model(str(folder / "model.ncnn.bin"))
+
+    def __call__(self, grey):
+        (high, wide), (h, w) = self.shape, grey.shape
+        fit = min(wide / w, high / h)               # fit the picture in, and fill what's left with plain grey
+        nw, nh = round(w * fit), round(h * fit)
+        left, top = round((wide - nw) / 2 - 0.1), round((high - nh) / 2 - 0.1)
+        page = np.full((high, wide), 114, np.uint8)
+        page[top:top + nh, left:left + nw] = cv2.resize(grey, (nw, nh), interpolation=cv2.INTER_LINEAR)
+        given = np.repeat(page[None].astype(np.float32) / 255, 3, axis=0)      # the AI expects 3 colors
+        with self.net.create_extractor() as run:
+            run.input("in0", self.ncnn.Mat(given).clone())
+            answer = np.array(run.extract("out0")[1])                          # 5 rows: x, y, width, height, how sure
+        answer = answer[:, answer[4] >= self.conf]
+        boxes = [[float(x - bw / 2), float(y - bh / 2), float(bw), float(bh)] for x, y, bw, bh in answer[:4].T]
+        keep = cv2.dnn.NMSBoxes(boxes, answer[4].astype(float).tolist(), self.conf, 0.55) if boxes else []
+        people = []
+        for i in np.array(keep, int).flatten():     # back from the page to the picture, 0 to 1
+            x, y, bw, bh = boxes[i]
+            corners = (x - left) / nw, (y - top) / nh, (x + bw - left) / nw, (y + bh - top) / nh
+            people.append((*(min(max(c, 0.0), 1.0) for c in corners), float(answer[4, i])))
+        return people
 
 
 class Finder(threading.Thread):
@@ -249,13 +293,18 @@ class Finder(threading.Thread):
 
     def load(self):
         """Loading takes a while on the Pi, so it happens here, after the video is already on."""
-        from ultralytics import YOLO
+        if self.args.model == "pi":
+            self.model = PiModel(tuple(ai_size(self.args)), self.args.conf)
+            return
+        from ultralytics import YOLO                # laptop only
         self.model = YOLO(self.args.model, task="detect")
 
     def look(self, grey):
         """The AI's raw answer for one picture: (left, top, right, bottom, how sure), all 0 to 1."""
         if self.model is None:
             self.load()
+        if isinstance(self.model, PiModel):
+            return self.model(grey)
         r = self.model.predict(cv2.cvtColor(grey, cv2.COLOR_GRAY2BGR), imgsz=ai_size(self.args),
                                conf=self.args.conf, classes=[0], verbose=False)[0]
         return [(*b, c) for b, c in zip(r.boxes.xyxyn.tolist(), r.boxes.conf.tolist())]
@@ -264,13 +313,6 @@ class Finder(threading.Thread):
         with self.lock:
             self.grey = grey
         self.wake.set()
-
-    def check_shape(self):
-        """An exported model always uses the shape it was exported with. Say so if the settings differ."""
-        shape = getattr(self.model.predictor.model, "imgsz", None)
-        if str(self.args.model).rstrip("/").endswith("_ncnn_model") and shape and list(shape) != ai_size(self.args):
-            print(f"The AI was exported at {list(shape)}, but the settings ask for {ai_size(self.args)}. "
-                  "It still works. To change it, run: ./run_on_pi.sh --export", flush=True)
 
     def latest(self):
         """Returns (boxes, milliseconds per picture, is the AI working?)."""
@@ -291,7 +333,6 @@ class Finder(threading.Thread):
             try:
                 if self.model is None:
                     self.look(grey)                 # the first picture is slow, so it isn't timed
-                    self.check_shape()
                 start = time.monotonic()
                 people = self.look(grey)
             except Exception as problem:            # one bad picture must not end the search
@@ -435,11 +476,11 @@ def settings(argv=None, file=None):
     p.add_argument("--camera", default="auto", help="auto finds the TC001; or a number, or a path like /dev/video0")
     p.add_argument("--source", help="test with a video or photo instead of the camera")
     p.add_argument("--rotate", type=int, choices=(0, 90, 180, 270), default=0,
-                   help="turn the picture clockwise: 0, 90, 180 or 270 (after 90 or 270, run ./run_on_pi.sh --export)")
+                   help="turn the picture clockwise: 0, 90, 180 or 270")
     p.add_argument("--conf", type=between(0.01, 1), default=0.35, help="lowest confidence to show, 0.01 to 1")
-    p.add_argument("--size", type=size, default=320,
-                   help="AI picture size as height,width: 320,416 sees more, 256,320 is faster (then run ./run_on_pi.sh --export)")
-    p.add_argument("--model", default=str(HERE / "thermal_people.pt"))
+    p.add_argument("--size", type=size, default="320,416",
+                   help="AI picture size as height,width: 320,416 sees farther, 256,320 is faster")
+    p.add_argument("--model", default=str(HERE / "thermal_people.pt"), help="pi = the small copies for the Pi")
     p.add_argument("--colors", choices=LOOKS, default="grey", help="grey, red (like the phone app) or glow")
     p.add_argument("--boxes", choices=("on", "off"), default="on", help="boxes around people: on or off")
     p.add_argument("--least", type=float, default=4.0, help="smallest temperature range to stretch, in C")
@@ -448,7 +489,7 @@ def settings(argv=None, file=None):
     p.add_argument("--mhz", type=between(1, 62), default=24, help="screen wire speed; lower it if the picture glitches")
     p.add_argument("--light", type=between(0.05, 1), default=0.6, help="screen brightness, 0.05 to 1")
     p.add_argument("--check", action="store_true", help="test the camera, screen, button and AI one by one")
-    p.add_argument("--export", action="store_true", help="make the faster copy of the AI for the Pi, then stop")
+    p.add_argument("--export", action="store_true", help="laptop only, after training: make the Pi copies of the AI")
     p.add_argument("--save", help="save the result of a photo, or a whole test video, to this file")
     if file:
         options = {a.dest: a for a in p._actions if a.dest in SAVED}

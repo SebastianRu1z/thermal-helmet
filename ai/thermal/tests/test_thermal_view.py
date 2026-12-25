@@ -1,5 +1,6 @@
 """Tests that run on any computer: the camera, screen, button and AI are all faked.
 Run with:  python tests/test_thermal_view.py"""
+import importlib.util
 import contextlib
 import io
 import sys
@@ -206,7 +207,7 @@ class FinderThread(unittest.TestCase):
             self.assertTrue(wait_until(lambda: finder.latest()[2]))
 
     def test_size_follows_rotation(self):
-        self.assertEqual(tv.ai_size(tv.settings([])), [320, 320])
+        self.assertEqual(tv.ai_size(tv.settings([])), [320, 416])
         self.assertEqual(tv.ai_size(tv.settings(["--size", "256,320"])), [256, 320])
         self.assertEqual(tv.ai_size(tv.settings(["--size", "320,416", "--rotate", "90"])), [416, 320])
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
@@ -224,7 +225,7 @@ class SettingsFile(unittest.TestCase):
             self.assertEqual(tv.settings([], self.file).mhz, 24)               # makes the file
             self.assertEqual(said.getvalue(), "")
         text = self.file.read_text()
-        self.file.write_text(text.replace("mhz = 24", "mhz = 12  # long wires").replace("size = 320", "size = 256,320"))
+        self.file.write_text(text.replace("mhz = 24", "mhz = 12  # long wires").replace("size = 320,416", "size = 256,320"))
         self.assertEqual(tv.settings([], self.file).mhz, 12)
         self.assertEqual(tv.ai_size(tv.settings([], self.file)), [256, 320])
         self.assertEqual(tv.settings(["--mhz", "8"], self.file).mhz, 8)        # command line wins
@@ -285,7 +286,6 @@ class Screen(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder, fake_pi(), quiet(), \
                 mock.patch.object(tv.cv2, "VideoCapture", FakeCapture), mock.patch.object(tv, "LOST_AFTER", 0.3), \
-                mock.patch.object(tv.Finder, "check_shape", lambda self: None), \
                 mock.patch.object(tv.Finder, "look", lambda self, grey: [(.4, .3, .5, .7, .8)]), \
                 mock.patch.object(tv.Eyepiece, "show", show):
             with self.assertRaises(Stop):
@@ -293,6 +293,20 @@ class Screen(unittest.TestCase):
             self.assertEqual(FakePin.made[17].when_held.__name__, "held")
         self.assertTrue(any((p == (60, 255, 60)).all(-1).any() for p in shown))    # a green box was drawn
         self.assertEqual(FakePin.made[18].value, 0)                                # light off at the end
+
+
+@unittest.skipUnless(importlib.util.find_spec("ncnn") and (tv.HERE / "pi_model").exists(), "needs ncnn and pi_model")
+class PiCopies(unittest.TestCase):
+    def test_every_shape_loads_and_answers(self):
+        picture = tv.cv2.GaussianBlur(np.random.default_rng(0).integers(0, 256, (192, 256), np.uint8), (0, 0), 2)
+        for shape in tv.PI_SHAPES:
+            model = tv.PiModel(shape, 0.001)
+            for *corners, sure in model(np.rot90(picture).copy() if shape[0] > shape[1] else picture):
+                self.assertTrue(all(0 <= c <= 1 for c in corners) and 0 <= sure <= 1)
+
+    def test_unknown_shape_says_what_exists(self):
+        with self.assertRaisesRegex(FileNotFoundError, "256,320"):
+            tv.PiModel((64, 64), 0.35)
 
 
 class Check(unittest.TestCase):
@@ -303,7 +317,6 @@ class Check(unittest.TestCase):
                 mock.patch.object(check_pi, "ask", lambda _: False), \
                 mock.patch.object(check_pi.time, "sleep", lambda s, nap=time.sleep: nap(min(s, 0.2))), \
                 mock.patch.object(tv.Finder, "look", lambda self, grey: time.sleep(0.01)), \
-                mock.patch.object(tv.Finder, "check_shape", lambda self: None), \
                 mock.patch.object(check_pi.check_screen, "__defaults__", (0.2,)):
             self.assertEqual(check_pi.run(args), 1)
         summary = said.getvalue().splitlines()[-1]

@@ -7,7 +7,8 @@ Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. 
 - `thermal_view.py`: the program for the Pi (or a laptop)
 - `setup_pi.sh`: run once on the Pi; `run_on_pi.sh`: start it by hand; `check_pi.py`: tests each part
 - `thermal-helmet.service`: what makes it start at power-on
-- `thermal_people.pt`: the best trained model so far
+- `pi_model/`: the small copies of the AI that the Pi runs, with no torch needed
+- `thermal_people.pt`: the same AI in full, for laptops and more training. After training, run `python thermal_view.py --export` on the laptop to remake `pi_model/`
 - `training/`: how the pictures were made, trained on and scored
 - `tests/`: checks that run on any computer: `python tests/test_thermal_view.py`
 
@@ -44,15 +45,13 @@ Edit `my_settings.txt` (made by the setup), then run `sudo systemctl restart the
 
 | Problem | Change |
 |---|---|
-| Picture is sideways | `rotate = 90` or `270`, then export again (below) |
+| Picture is sideways | `rotate = 90` or `270` |
 | Picture is upside down | `rotate = 180` |
 | Sparkles or shifted lines on the screen | lower `mhz`: 16, 12, 8. Lower also means fewer pictures per second |
 | Too bright for the eye | lower `light` |
 | Too many false boxes | raise `conf` a little, like 0.45 |
-| AI is too slow | `size = 256,320`, then export again |
-| Far people are missed | `size = 320,416`, then export again (slower) |
-
-**Export again** (needed after changing `size`, or `rotate` to or from 90 or 270): stop the service, run `./run_on_pi.sh --export`, start it again.
+| AI is too slow | `size = 256,320` |
+| Far people are missed | `size = 320,416` (slower) |
 
 At 24 MHz the wires can carry at most about 19 pictures a second, and about 10 at 12 MHz. The view skips to the newest picture, so it doesn't fall behind. To read what the program said: `journalctl -u thermal-helmet -n 50`.
 

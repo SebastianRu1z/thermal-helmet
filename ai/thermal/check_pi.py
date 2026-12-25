@@ -86,7 +86,6 @@ def check_ai(args, rounds=20):
     try:
         for _ in range(3):
             finder.look(picture)                    # the first ones are always slow
-        finder.check_shape()
         start = time.monotonic()
         for _ in range(rounds):
             finder.look(picture)
@@ -96,7 +95,7 @@ def check_ai(args, rounds=20):
     if speed < 5:
         return False, f"Only {speed:.1f} looks a second. It works, but boxes will trail behind people.\n" \
                       "Is the Pi hot, or on a weak power bank? A smaller `size` in my_settings.txt also helps:\n" \
-                      "set 256,320, then run ./run_on_pi.sh --export"
+                      "set it to 256,320."
     return True, f"{speed:.1f} looks a second."
 
 

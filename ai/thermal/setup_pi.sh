@@ -15,14 +15,8 @@ sudo apt-get install -y python3-venv python3-spidev python3-gpiozero python3-lgp
 export TMPDIR=/var/tmp                                 # /tmp can be too small for these downloads
 python3 -m venv --system-site-packages env
 source env/bin/activate
-# The normal torch download brings gigabytes of graphics card files that a Pi can't use.
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-if ! python -c "import torch; torch.nn.Conv2d(3, 8, 3)(torch.rand(1, 3, 64, 64))"; then
-  echo "This version of torch doesn't run on this Pi. If it said 'Illegal instruction', an older"
-  echo "torch may work. Install one by hand in env/, then run this again."; exit 1
-fi
-pip install ultralytics ncnn
-python thermal_view.py --export                        # the faster AI, at the size in my_settings.txt
+pip install ncnn opencv-python numpy
+python -c "import ncnn, cv2"                           # stops here if either one can't run
 
 # Start at power-on, and again if it ever crashes
 sed -e "s|USER_HERE|$USER|g" -e "s|FOLDER_HERE|$PWD|g" thermal-helmet.service |
