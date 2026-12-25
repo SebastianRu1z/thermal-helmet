@@ -1,6 +1,6 @@
 # Thermal person finder
 
-Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. On real thermal clips kept out of training, it found 84% of people in yards, woods and on roads: 96% within about 10 m, 75% at 10 to 20 m and 63% at 20 to 30 m. Full table: [RESULTS.md](RESULTS.md).
+Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. On real thermal clips kept out of training, it found 84% of people in yards, woods and on roads. Across all the real scenes except a hot sunny street, it found 96% within about 10 m, 75% at 10 to 20 m and 63% at 20 to 30 m. Full table: [RESULTS.md](RESULTS.md).
 
 **Weak spot:** a hot sunny day. When the ground is as warm as people, it found only 10% on one real street clip. It should do best in the evening, at night or in cool weather.
 
