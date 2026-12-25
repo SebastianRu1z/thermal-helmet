@@ -6,5 +6,4 @@
 - [ ] Print the pocket gauge and rail nut (`cad/v3-thermal-pi/print/1-test-pieces`)
 - [ ] Bench test the screen with 60 cm wires
 - [ ] Measure the goggles, side rail and camera, then update the CAD
-- [ ] Ask the field about thermal cameras and goggle rules
 - [ ] Print and fit

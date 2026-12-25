@@ -34,7 +34,7 @@ Thermal camera (USB) -> Raspberry Pi 4 -> 2 inch screen and lens in front of the
 | Printed parts, screws, cables, power bank | not counted |
 
 ## Safety
-- Always wear the sealed goggles your field requires. The eyepiece is not eye protection.
+- Everyone playing always wears sealed, impact-rated goggles. The eyepiece is not eye protection.
 - Nothing here has been strength tested. Have someone qualified check it before anyone wears it.
 - A Fresnel lens can focus sunlight, so cap it when it isn't in use.
 

@@ -1,0 +1,18 @@
+# Starts the helmet view at power-on and restarts it if it crashes.
+# setup_pi.sh fills in USER_HERE and FOLDER_HERE and copies this to /etc/systemd/system/
+[Unit]
+Description=Thermal helmet view
+# Never give up restarting:
+StartLimitIntervalSec=0
+
+[Service]
+User=USER_HERE
+WorkingDirectory=FOLDER_HERE
+Environment=PYTHONUNBUFFERED=1 HELMET_SERVICE=1
+ExecStart=/bin/bash "FOLDER_HERE/run_on_pi.sh"
+Restart=always
+RestartSec=2
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target
