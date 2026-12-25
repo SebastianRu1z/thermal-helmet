@@ -1,6 +1,8 @@
 # Thermal person finder
 
-Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. On real thermal photos it had never seen, the final model found 91% of people in a park, 90% indoors and 59% on a crowded street full of small, far people. Full table: [RESULTS.md](RESULTS.md).
+Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. On real thermal clips kept out of training, it found 84% of people in yards, woods and on roads: 96% within about 10 m, 75% at 10 to 20 m and 63% at 20 to 30 m. Full table: [RESULTS.md](RESULTS.md).
+
+**Weak spot:** a hot sunny day. When the ground is as warm as people, it found only 10% on one real street clip. It should do best in the evening, at night or in cool weather.
 
 ![Boxes on pictures the AI never saw](examples.png)
 
@@ -57,7 +59,11 @@ At 24 MHz the wires can carry at most about 19 pictures a second, and about 10 a
 
 **On a laptop, no Pi needed:** `python thermal_view.py --camera 0` (keys: B boxes, C look, Q quit)
 
-**Is AI worth it?** Boxing any warm patch, with no AI, found 2% of people on a real street, 16% in a park and 45% indoors, with more than one false box per picture. Cars, walls and dogs are warm too.
+**Is AI worth it?** Boxing any warm patch, with no AI, found half the people in yards and woods, but drew almost 3 wrong boxes per picture. The AI finds 84% with about 1 wrong box per 20 pictures.
+
+**What the camera sends:** grey, plus a temperature for every pixel. The colors in the phone app are paint. The AI always sees grey; `colors` changes only what you see:
+
+![grey, red and glow](looks.png)
 
 It finds people, not opponents. It hasn't been run on a real Pi or a real TC001 yet.
 
@@ -67,6 +73,12 @@ It finds people, not opponents. It hasn't been run on a real Pi or a real TC001 
 - "Victim detector" by fyp-udvt0 on Roboflow, CC BY 4.0
 - "Thermal Dogs and People" by Joseph Nelson on Roboflow, public domain
 - PASCAL VOC 2012 photos, turned into simulated heat pictures
+- pranayjoshi/ThermalOD and jayadipti/Human-Detection-on-thermal-CCTV-camera-feed (their Roboflow files say CC BY 4.0)
+- Lapland-Robotics AI.R multimodal thermal dataset, CC BY 4.0
+- Smaller parts of M3FD, MSRS, CAMEL, FLIR dog-walking clips (sensationTI/FLIR_IR_Expansion), F-Korpik/yolo_thermal_detection and arribada/human-wildlife-conflict. Several state no clear license.
+- The TC001's look (noise, softness, sharpening) was measured from a raw frame in 92es/Thermal-Camera-Redux
+
+All of it was remade to look like the TC001 before training.
 
 The pictures themselves are not in this repo. Check the license of each set before making this repo public or selling anything built with the model.
 

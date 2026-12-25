@@ -1,6 +1,6 @@
 """Same score for every finder: % of people found, and false boxes per 100 pictures. A hit = box overlap of at least 0.4."""
 import cv2,glob,os,sys,json,numpy as np,time
-D='/home/claude/thermal_ai/data'; SETS=['test_street','test_park','test_indoor','test_sim','test_hot']
+D='/home/claude/thermal_ai/data'; SETS=os.environ.get('SETS','tc_street,tc_park,tc_indoor,tc_sim,tc_hot,tc_out,tc_sun,tc_hand').split(',')     # tc_ = redone to look like the TC001
 def iou(a,b):
     i=max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1])); return i/((a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-i+1e-9)
 def inside(a,b): return max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))/((a[2]-a[0])*(a[3]-a[1])+1e-9)
@@ -45,10 +45,10 @@ def report(name,run,cuts=(.25,.35,.5)):
     for s in SETS:
         it=load(s); pr=run([i[0] for i in it])
         for c in cuts: out[f'{s}@{c}']=grade(it,pr,c)
-    for c in cuts: print(f'{name:28s} cutoff {c:<5}', '  '.join(f"{s[5:]} {out[f'{s}@{c}']['found']:.0f}% ({out[f'{s}@{c}']['false_per_100']:.0f} false, {out[f'{s}@{c}']['on_nothing_per_100']:.0f} on nothing)" for s in SETS),flush=True)
+    for c in cuts: print(f'{name:28s} cutoff {c:<5}', '  '.join(f"{s.split('_')[1]} {out[f'{s}@{c}']['found']:.0f}% ({out[f'{s}@{c}']['false_per_100']:.0f} false, {out[f'{s}@{c}']['on_nothing_per_100']:.0f} on nothing)" for s in SETS),flush=True)
     return out
 if __name__=='__main__':
-    p='/home/claude/thermal_ai/rounds/scores.json'; S=json.load(open(p)) if os.path.exists(p) else {}
+    p='/home/claude/thermal_ai/rounds/scores_tc.json'; S=json.load(open(p)) if os.path.exists(p) else {}
     if sys.argv[1]=='start':
         S['warm patches, no AI']=report('warm patches, no AI',warm); S['old infrared AI, 320']=report('old infrared AI, 320',ai('/home/claude/person_finder/night_people.pt',320))
     else: S[sys.argv[1]]=report(sys.argv[1],ai(sys.argv[2],int(sys.argv[3])))
