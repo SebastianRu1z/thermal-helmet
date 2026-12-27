@@ -568,7 +568,7 @@ def draw(grey, people, note, wide=320, high=240, colors="grey", warning=""):
         a = round(left + x1 * size[0]), round(top + y1 * size[1])
         b = round(left + x2 * size[0]), round(top + y2 * size[1])
         cv2.rectangle(out, a, b, (0, 0, 0), 3)
-        color = mark if sure else (150, 150, 150)   # sure 0 = only a warm spot, not the AI's answer
+        color = mark if sure else (255, 200, 120)   # sure 0 = only a warm spot, not the AI's answer
         cv2.rectangle(out, a, b, color, 1)
         write(out, f"{sure:.0%}" if sure else "warm", (a[0], max(a[1] - 4, 12)), color)
     if warning:
@@ -589,8 +589,10 @@ def message(big, small="", wide=320, high=240):
 
 
 def write(picture, text, at, color):
-    for c, thick in ((0, 0, 0), 3), (color, 1):
-        cv2.putText(picture, text, at, cv2.FONT_HERSHEY_SIMPLEX, 0.42, c, thick, cv2.LINE_AA)
+    """Small text with a black edge. The edge is the same thin text, shifted: thicker letters would be wider."""
+    for dx, dy in (-1, 0), (1, 0), (0, -1), (0, 1), (0, 0):
+        cv2.putText(picture, text, (at[0] + dx, at[1] + dy), cv2.FONT_HERSHEY_SIMPLEX, 0.42,
+                    (0, 0, 0) if dx or dy else color, 1, cv2.LINE_AA)
 
 
 def between(low, high):

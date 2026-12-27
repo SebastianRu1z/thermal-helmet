@@ -52,7 +52,7 @@ sudo systemctl start thermal-helmet
 |---|---|---|---|
 | NO CAMERA | Cable loose, or the camera stopped | Looks again every second | Push the USB plug in |
 | BACKUP AI | The main AI failed | Uses the small, faster AI (sees less far) | Nothing; restart after the game |
-| NO AI, warm spots | Both AIs failed | Grey "warm" boxes on anything warm | Expect many wrong boxes |
+| NO AI, warm spots | Both AIs failed | Blue "warm" boxes on anything warm | Expect many wrong boxes |
 | FLAT PICTURE | Water or fog on the lens, or thick fog | Keeps going | Wipe the lens gently |
 | WARM GROUND | Ground is about as warm as people | Keeps going | Don't count on the boxes |
 | NO TEMPERATURES | The camera's readings make no sense | Uses the camera's own grey picture | Unplug the camera, plug it back in |
