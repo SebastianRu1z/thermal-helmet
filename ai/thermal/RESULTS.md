@@ -40,3 +40,23 @@ Distance is worked out from how tall each person looks, for a 1.7 m person in th
 **Round 7 is the one on the helmet.** Rounds 8 and 9 trained on harder pictures (people faded into hot ground, people far away). They doubled the hot sunny street, from 10% to 19-22%, but found fewer people walking around and drew more wrong boxes in yards.
 
 Averaging the rounds together (5 mixes) didn't beat it either. With each version's cutoff set to allow the same number of wrong boxes, the seven versions compared averaged 63 to 65% found across the real scenes and the simulated hot day. That is a tie, so more training on these pictures won't help. Pictures from the real camera should.
+
+## Dec 26: new training ideas
+
+Tried: adding about 250 people that were missing from the training labels, showing the AI three different views of each picture (worse, dropped), and practicing more on its own mistakes. The best mix is saved as `spare/thermal_people_b.pt`.
+
+People found when each version is allowed at most 6 wrong boxes per 100 pictures:
+
+| Scene | Round 7 (on the helmet) | Spare |
+|---|---|---|
+| Street | 48% | 51% |
+| Park | 77% | 74% |
+| Indoor | 86% | 86% |
+| Simulated | 91% | 88% |
+| Hot day (simulated) | 89% | 83% |
+| Yards, woods, roads | 84% | 82% |
+| Hot sunny street | 7% | 17% |
+| Walking view | 61% | 70% |
+| **Average** | **67.9%** | **68.9%** |
+
+The 1 point average gain is within chance (95% range: 1.4 worse to 5.6 better), so round 7 stays. Compare the two on real TC001 video before choosing. On a laptop: `python thermal_view.py --source clip.mp4 --model spare/thermal_people_b.pt`
