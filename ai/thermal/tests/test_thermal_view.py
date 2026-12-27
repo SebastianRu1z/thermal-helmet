@@ -58,6 +58,9 @@ class FakeCapture:
 class FakeSpi:
     sent = []
 
+    def close(self):
+        pass
+
     def open(self, *_):
         FakeSpi.sent = []
 

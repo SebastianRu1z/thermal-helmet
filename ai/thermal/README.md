@@ -12,19 +12,25 @@ Finds people in the Topdon TC001's heat picture and boxes them in the eyepiece. 
 - `pi_model/`: the small copies of the AI that the Pi runs, with no torch needed
 - `thermal_people.pt`: the same AI in full, for laptops and more training. After training, run `python thermal_view.py --export` on the laptop to remake `pi_model/`
 - `training/`: how the pictures were made, trained on and scored
-- `tests/`: checks that run on any computer: `python tests/test_thermal_view.py`
+- `tests/`: checks that run on any computer. `test_backups.py` breaks each part on purpose
+- `make_pi_zip.py`: packs everything the Pi needs into one zip
 
-## Set up the Pi (once, with internet)
+## Set up the Pi (once, no internet needed)
 
-Use the 64-bit Raspberry Pi OS and wire everything as in [wiring.md](../../docs/wiring.md).
+The helmet never uses a network. Even the setup works without one if you use `thermal-helmet-pi.zip` (made by `python make_pi_zip.py` on a laptop with internet), because every library is inside.
+
+1. Put the **64-bit Raspberry Pi OS** on the SD card. Use the normal one, not "Lite": Lite lacks some parts.
+2. Copy the zip to the Pi with a USB stick, and wire everything as in [wiring.md](../../docs/wiring.md).
+3. On the Pi, open a terminal in the folder with the zip:
 
 ```
-cd ai/thermal
-./setup_pi.sh
+unzip thermal-helmet-pi.zip -d ~
+cd ~/thermal-helmet
+bash setup_pi.sh
 sudo reboot
 ```
 
-After that the view starts by itself at every power-on. First test each part:
+After that the view starts by itself at every power-on, with or without WiFi. First test each part:
 
 ```
 sudo systemctl stop thermal-helmet      # the test needs the camera and screen for itself
@@ -35,15 +41,36 @@ sudo systemctl start thermal-helmet
 ## Use it
 
 - **Short press:** boxes on or off. **Hold 1 second:** next look (grey, red, glow). Both are remembered.
-- **NO CAMERA:** check the USB cable. The picture comes back by itself.
-- **AI STOPPED:** the video still works, but there are no boxes. Restart the Pi.
+- **Hold 5 seconds, then let go when it says so:** turns the Pi off safely. Wait until its green light stops, then unplug. No phone or WiFi needed.
 - A sure box (60% or more) shows at once. A weaker one must be seen in 2 of the last 3 checks. A box goes after 2 missed checks.
 
-**Turning it off:** run `sudo poweroff` (over SSH from a phone or laptop works), wait until the Pi's green light stops blinking, then unplug. Pulling the power early can damage the files on the SD card. Once everything works, turn on the "Overlay File System" in `sudo raspi-config` (Performance Options). It protects the card if power is lost, but button choices are then forgotten at power-off.
+## When something goes wrong in the woods
+
+![The warning screens](warnings.png)
+
+| You see | What happened | What it does by itself | What you can do |
+|---|---|---|---|
+| NO CAMERA | Cable loose, or the camera stopped | Looks again every second | Push the USB plug in |
+| BACKUP AI | The main AI failed | Uses the small, faster AI (sees less far) | Nothing; restart after the game |
+| NO AI, warm spots | Both AIs failed | Grey "warm" boxes on anything warm | Expect many wrong boxes |
+| FLAT PICTURE | Water or fog on the lens, or thick fog | Keeps going | Wipe the lens gently |
+| WARM GROUND | Ground is about as warm as people | Keeps going | Don't count on the boxes |
+| NO TEMPERATURES | The camera's readings make no sense | Uses the camera's own grey picture | Unplug the camera, plug it back in |
+| PI HOT | Over 80 C | The AI rests between looks | Open the box's vents, get out of the sun |
+| LOW POWER | The bank or cable gives too little | Keeps going | Change the cable or bank |
+| Black screen | Crash, freeze or a loose wire | Restarts: 2 s after a crash, about 30 s after a freeze | Wait a minute, then unplug and replug the power |
+
+A wet or jammed button can't turn the Pi off: a press longer than 15 seconds is ignored.
+
+**Not covered:** there is one camera, one screen and one battery, so if one of them breaks, the view is gone. You must be able to play without it: lift the eyepiece and use your own eyes. Nothing here is waterproof, and thermal can't see through glass.
+
+**SD card:** pulling the power early can damage its files. Once everything works, turn on the "Overlay File System" in `sudo raspi-config` (Performance Options). It protects the card, but button choices are then forgotten at power-off. A second, copied SD card in your bag is the best spare part.
 
 ## Settings
 
-Edit `my_settings.txt` (made by the setup), then run `sudo systemctl restart thermal-helmet`. Options typed after `./run_on_pi.sh` win over the file.
+**Without WiFi:** turn the Pi off, put its SD card in any PC, and make a text file called `helmet.txt` on the small drive that shows up (`bootfs`), for example with the line `mhz = 12`. It wins over the other file.
+
+**On the Pi itself:** edit `my_settings.txt` (made by the setup), then run `sudo systemctl restart thermal-helmet`. Options typed after `./run_on_pi.sh` win over the file.
 
 | Problem | Change |
 |---|---|
@@ -65,7 +92,7 @@ At 24 MHz the wires can carry at most about 19 pictures a second, and about 10 a
 
 ![grey, red and glow](looks.png)
 
-It finds people, not opponents. It hasn't been run on a real Pi or a real TC001 yet.
+It finds people, not opponents. It hasn't been run on a real Pi or a real TC001 yet. It has run on an emulated Pi 4 processor, and in a full rehearsal with a pretend camera and screen (`tests/rehearsal.py`).
 
 ## Where the training pictures came from
 

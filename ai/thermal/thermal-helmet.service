@@ -1,4 +1,5 @@
 # Starts the helmet view at power-on and restarts it if it crashes.
+# It doesn't wait for WiFi, and restarts the view if the picture freezes for 30 seconds.
 # setup_pi.sh fills in USER_HERE and FOLDER_HERE and copies this to /etc/systemd/system/
 [Unit]
 Description=Thermal helmet view
@@ -13,6 +14,8 @@ ExecStart=/bin/bash "FOLDER_HERE/run_on_pi.sh"
 Restart=always
 RestartSec=2
 TimeoutStopSec=5
+WatchdogSec=30
+NotifyAccess=all
 
 [Install]
 WantedBy=multi-user.target

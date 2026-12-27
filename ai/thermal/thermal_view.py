@@ -5,7 +5,8 @@ Test each part:       ./run_on_pi.sh --check
 On a laptop:          python thermal_view.py --camera 0
 A video or a photo:   python thermal_view.py --source game.mp4
 
-Helmet button: short press = boxes on/off, hold 1 second = next color look.
+Helmet button: short press = boxes on/off, hold 1 second = next color look,
+               hold 5 seconds and let go = turn the Pi off safely.
 Laptop keys:   B = boxes on/off   C = next color look   Q = quit
 It finds PEOPLE. It can't tell a teammate from an opponent, and it will miss some.
 
@@ -13,10 +14,21 @@ Three things run side by side, so a slow one never holds up the others:
     Camera (thread)  keeps only the newest picture
     Finder (thread)  the AI, looks at the newest picture when it is done with the last one
     main loop        draws the newest picture and the newest boxes on the screen
+
+It never uses a network. What it does when something fails (tests/test_backups.py tries each one):
+    camera unplugged or frozen   says NO CAMERA, keeps looking for it, carries on when it is back
+    temperatures are garbage     uses the camera's own picture instead
+    AI fails or hangs            a smaller AI takes over, and after that plain warm spots (no AI)
+    screen connection fails      sets the screen up again
+    Pi too hot                   the AI rests between looks; the video goes on
+    program crashes or freezes   systemd starts it again, and after 2 quick crashes in a row with the backup AI;
+                                 if the whole Pi freezes, it restarts itself
 """
 import argparse
 import os
 import signal
+import socket
+import subprocess
 import sys
 import threading
 import time
@@ -35,6 +47,10 @@ WIDE, HIGH = 256, 192     # what the TC001's sensor sees
 LOST_AFTER = 2.0          # seconds without a picture before "NO CAMERA" (its shutter pause should be shorter)
 BOX_LIFE = 0.5            # seconds the boxes stay if the AI gives no new answer at all
 SURE = 0.6                # a new box this sure shows at once; a weaker one must be seen twice
+FROZEN_AFTER = 4.0        # seconds of exactly the same raw picture before the camera is reopened (real ones have noise)
+TOO_HOT = 80              # C: the Pi starts to slow itself down here
+CRASHES = Path("/dev/shm/helmet_crashes")         # counts quick crashes in a row; in memory, so a restart clears it
+CARD_FILES = (Path("/boot/firmware/helmet.txt"), Path("/boot/helmet.txt"))   # settings any PC can edit on the SD card
 STUCK_AFTER = 4.0         # seconds the AI may take on one picture before "AI STOPPED" shows
 
 
@@ -61,6 +77,16 @@ def to_grey(heat, least=1.0, real=False):
     return np.clip((heat - low) * 255 / (high - low), 0, 255).astype(np.uint8)
 
 
+def scene_warning(heat):
+    """What the weather or the lens does to the picture, in a few words. Empty when all is well."""
+    low, middle, high = np.percentile(heat, (1, 50, 99))
+    if high - low < 1.5:
+        return "FLAT PICTURE: wipe lens? fog?"      # water on the lens, fog, or a wall right in front
+    if 28 <= middle <= 40:
+        return "WARM GROUND: AI misses more"        # people hardly stand out from what is behind them
+    return ""
+
+
 def find_camera(folder="/sys/class/video4linux"):
     """Look through Linux's list of video devices for the TC001's USB id. Returns /dev/videoN or None."""
     for node in sorted(Path(folder).glob("video*")):
@@ -82,6 +108,8 @@ class Source:
         self.args, self.live, self.cap = args, args.source is None, None
         self.still, self.said = None, None
         self.has_temperatures = False
+        self.warning = ""
+        self.last, self.changed = None, time.monotonic()
         if args.source and Path(args.source).suffix.lower() in {".jpg", ".jpeg", ".png"}:
             self.still = cv2.imread(args.source)
             if self.still is None:
@@ -113,17 +141,42 @@ class Source:
             print(text, flush=True)
         self.said = text
 
+    def frozen(self, raw):
+        """True when the camera keeps sending exactly the same picture. Its short shutter pause doesn't count."""
+        now = time.monotonic()
+        if self.last is None or raw.shape != self.last.shape or not np.array_equal(raw, self.last):
+            self.last, self.changed = raw.copy(), now
+        return now - self.changed > FROZEN_AFTER
+
+    def own_picture(self, raw):
+        """The camera's own grey picture (the upper half of the raw data), for when the temperatures are garbage."""
+        data = np.frombuffer(raw.tobytes(), np.uint8)
+        upper = data.reshape(HIGH * 2, WIDE, 2)[:HIGH, :, 0].astype(np.float32)
+        return upper if upper.std() > 2 else None
+
     def read(self):
         """Return (grey picture, hottest spot in C or None), or (None, None) at the end of a video."""
         if self.still is not None:
             return self.plain(self.still), None
         while True:
             ok, raw = self.cap.read() if self.cap else (False, None)
-            if ok:
+            if ok and self.live and self.frozen(raw):
+                self.say("The camera is frozen. Opening it again...")
+                self.last = None
+            elif ok:
                 heat = split_raw(raw) if self.live else None
                 self.has_temperatures = heat is not None
+                if heat is not None and not (-40 < np.median(heat) < 120 and heat.std() > 0):
+                    self.has_temperatures, own = False, self.own_picture(raw)
+                    if own is None:                 # one broken picture: wait for the next
+                        time.sleep(0.01)
+                        continue
+                    self.say("The temperatures make no sense, so this is the camera's own picture.")
+                    self.warning = "NO TEMPERATURES"
+                    return self.turn(to_grey(own)), None
                 if heat is not None:
                     self.say("Camera is running.")
+                    self.warning = scene_warning(heat)
                     return self.turn(to_grey(heat, self.args.least, real=True)), float(heat.max())
                 if self.live and raw.ndim == 3 and raw.shape[2] == 2:   # picture-only mode
                     self.say("Camera is running, but without temperatures.")
@@ -281,20 +334,38 @@ class PiModel:
         return people
 
 
-class Finder(threading.Thread):
-    """Looks for people nonstop in the newest picture, so the video never waits for it."""
+def warm_spots(grey):
+    """The last backup, with no AI: up to 6 warm patches that could be a person. Many will be something else."""
+    soft = cv2.GaussianBlur(grey, (0, 0), 1)
+    cut = max(cv2.threshold(soft, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[0], float(np.median(soft)) + 25)
+    spots = cv2.connectedComponentsWithStats((soft > cut).astype(np.uint8))[2][1:]
+    high, wide = grey.shape
+    good = [(area, x, y, w, h) for x, y, w, h, area in spots
+            if h >= 9 and area > 25 and 0.2 < w / h < 2 and w * h < 0.4 * high * wide]
+    return [(x / wide, y / high, (x + w) / wide, (y + h) / high, 0.0) for _, x, y, w, h in sorted(good)[-6:]]
 
-    def __init__(self, args):
+
+class Finder(threading.Thread):
+    """Looks for people nonstop in the newest picture, so the video never waits for it.
+    level 0 = the chosen AI, 1 = the small, fast AI, 2 = warm spots without AI."""
+
+    NAMES = ("AI", "BACKUP AI", "NO AI, warm spots")
+
+    def __init__(self, args, level=0):
         super().__init__(daemon=True)
-        self.args, self.model = args, None
+        self.args, self.model, self.level, self.rest = args, None, level, 0.0
         self.lock, self.wake = threading.Lock(), threading.Event()
         self.grey, self.people, self.when, self.ms = None, [], float("-inf"), 0.0
         self.began, self.fails = None, 0            # when it began on a picture; failures in a row
 
     def load(self):
         """Loading takes a while on the Pi, so it happens here, after the video is already on."""
-        if self.args.model == "pi":
-            self.model = PiModel(tuple(ai_size(self.args)), self.args.conf)
+        if self.level == 2:
+            self.model = warm_spots
+            return
+        if self.args.model == "pi" or self.level == 1:
+            shape = (320, 256) if self.args.rotate in (90, 270) else (256, 320)
+            self.model = PiModel(shape if self.level else tuple(ai_size(self.args)), self.args.conf)
             return
         from ultralytics import YOLO                # laptop only
         self.model = YOLO(self.args.model, task="detect")
@@ -303,7 +374,7 @@ class Finder(threading.Thread):
         """The AI's raw answer for one picture: (left, top, right, bottom, how sure), all 0 to 1."""
         if self.model is None:
             self.load()
-        if isinstance(self.model, PiModel):
+        if self.level == 2 or isinstance(self.model, PiModel):
             return self.model(grey)
         r = self.model.predict(cv2.cvtColor(grey, cv2.COLOR_GRAY2BGR), imgsz=ai_size(self.args),
                                conf=self.args.conf, classes=[0], verbose=False)[0]
@@ -313,6 +384,14 @@ class Finder(threading.Thread):
         with self.lock:
             self.grey = grey
         self.wake.set()
+
+    def backup(self):
+        """The next one down takes over. A hung thread can't be stopped, so this one is simply left behind."""
+        level = min(self.level + 1, 2)
+        print(f"{self.NAMES[self.level]} failed. Switching to: {self.NAMES[level]}", flush=True)
+        after = Finder(self.args, level)
+        after.start()
+        return after
 
     def latest(self):
         """Returns (boxes, milliseconds per picture, is the AI working?)."""
@@ -349,6 +428,53 @@ class Finder(threading.Thread):
             with self.lock:
                 self.people, self.when = steady.update(people), now
                 self.ms, self.began, self.fails = max((now - start) * 1000, 0.1), None, 0
+            if self.rest:
+                time.sleep(self.rest)               # the Pi is too hot: let it cool a little
+
+
+class Health(threading.Thread):
+    """Watches the Pi's own temperature and power, since nobody can log in to it in the woods."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.warning, self.hot = "", False
+
+    def read(self):
+        """(temperature in C, is the power too low right now?)"""
+        heat = int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000
+        answer = subprocess.run(["vcgencmd", "get_throttled"], capture_output=True, text=True, timeout=5).stdout
+        return heat, bool(int(answer.strip().split("=")[1], 16) & 1)
+
+    def run(self):
+        while True:
+            try:
+                heat, weak = self.read()
+                self.hot = heat > TOO_HOT - (5 if self.hot else 0)          # cool down 5 C before calling it fine
+                self.warning = "LOW POWER: check bank" if weak else f"PI HOT {heat:.0f}C" if self.hot else ""
+            except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+                self.warning, self.hot = "", False                          # not a Pi, or it can't tell
+            time.sleep(3)
+
+
+def crashes(new=None):
+    """How many times in a row the program ended within a minute. Give `new` to change the count."""
+    try:
+        if new is not None:
+            CRASHES.write_text(str(new))
+        return int(CRASHES.read_text())
+    except (OSError, ValueError):
+        return 0
+
+
+def still_alive():
+    """Tells systemd the picture is still moving. Without this for 30 seconds, it restarts the program."""
+    where = os.environ.get("NOTIFY_SOCKET")
+    if where:
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
+                s.sendto(b"WATCHDOG=1", "\0" + where[1:] if where[0] == "@" else where)
+        except OSError:
+            pass
 
 
 class Eyepiece:
@@ -360,12 +486,21 @@ class Eyepiece:
         import spidev
         from gpiozero import OutputDevice, PWMLED
         self.dc, self.reset, self.light = OutputDevice(25), OutputDevice(27), PWMLED(18)
-        self.spi = spidev.SpiDev()
+        self.spi, self.speed = spidev.SpiDev(), int(mhz * 1e6)
+        self.connect()
+        self.restart()
+        self.show(message("STARTING"))              # before the light, so no random dots flash up
+        self.light.value = light
+
+    def connect(self):
         try:
+            self.spi.close()
             self.spi.open(0, 0)
         except OSError as problem:
             raise SystemExit(f"Can't use the screen's connection (SPI): {problem}. Run ./setup_pi.sh, then restart the Pi.")
-        self.spi.max_speed_hz, self.spi.mode = int(mhz * 1e6), 0
+        self.spi.max_speed_hz, self.spi.mode = self.speed, 0
+
+    def restart(self):
         for level, wait in ((1, .05), (0, .05), (1, .15)):
             self.reset.value = level
             time.sleep(wait)
@@ -373,8 +508,6 @@ class Eyepiece:
             self.send(command)
             time.sleep(0.15)
         self.set_up()
-        self.show(message("STARTING"))              # before the light, so no random dots flash up
-        self.light.value = light
 
     def set_up(self):
         for command, data in self.SETUP:
@@ -399,11 +532,17 @@ class Eyepiece:
         return (((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)).astype(">u2").tobytes()
 
     def show(self, picture):
-        if time.monotonic() - self.set_up_at > 5:   # a glitch on the long wires can upset the screen,
-            self.set_up()                           # so repeat its settings every 5 seconds
-        self.send(0x2A, [0, 0, 1, 63])              # 320 across
-        self.send(0x2B, [0, 0, 0, 239])             # 240 down
-        self.send(0x2C, self.pack(picture))
+        try:
+            if time.monotonic() - self.set_up_at > 5:   # a glitch on the long wires can upset the screen,
+                self.set_up()                           # so repeat its settings every 5 seconds
+            self.send(0x2A, [0, 0, 1, 63])              # 320 across
+            self.send(0x2B, [0, 0, 0, 239])             # 240 down
+            self.send(0x2C, self.pack(picture))
+        except OSError as problem:                      # the connection itself failed: open it again
+            print("Screen problem:", problem, flush=True)
+            time.sleep(0.5)
+            self.connect()
+            self.restart()
 
 
 def paint(grey, colors):
@@ -415,7 +554,7 @@ def paint(grey, colors):
     return cv2.cvtColor(grey, cv2.COLOR_GRAY2BGR)
 
 
-def draw(grey, people, note, wide=320, high=240, colors="grey"):
+def draw(grey, people, note, wide=320, high=240, colors="grey", warning=""):
     """The picture for the eye, with a box around each person."""
     h, w = grey.shape
     fit = min(wide / w, high / h)
@@ -429,8 +568,11 @@ def draw(grey, people, note, wide=320, high=240, colors="grey"):
         a = round(left + x1 * size[0]), round(top + y1 * size[1])
         b = round(left + x2 * size[0]), round(top + y2 * size[1])
         cv2.rectangle(out, a, b, (0, 0, 0), 3)
-        cv2.rectangle(out, a, b, mark, 1)
-        write(out, f"{sure:.0%}", (a[0], max(a[1] - 4, 12)), mark)
+        color = mark if sure else (150, 150, 150)   # sure 0 = only a warm spot, not the AI's answer
+        cv2.rectangle(out, a, b, color, 1)
+        write(out, f"{sure:.0%}" if sure else "warm", (a[0], max(a[1] - 4, 12)), color)
+    if warning:
+        write(out, warning, (4, 14), (0, 200, 255))
     if note:
         write(out, note, (4, high - 6), (255, 255, 255))
     return out
@@ -497,6 +639,10 @@ def settings(argv=None, file=None):
             save_settings(file, {name: a.default for name, a in options.items()},
                           {name: a.help for name, a in options.items()})
         p.set_defaults(**read_settings(file, options))
+        for card in CARD_FILES:                     # helmet.txt on the SD card wins, if there is one
+            if card.exists():
+                p.set_defaults(**read_settings(card, options))
+                break
     return p.parse_args(argv)
 
 
@@ -549,10 +695,13 @@ def save_settings(file, changes, notes=None):
 
 
 class Choices:
-    """What the wearer picked: boxes on or off, and the color look. Remembered in the settings file."""
+    """What the wearer picked with the button. Boxes and color look are remembered in the settings file."""
+
+    OFF, STUCK = 5, 15                              # seconds: let go after 5 = turn off; 15 = a wet or jammed button
 
     def __init__(self, args, file):
         self.boxes, self.colors, self.file, self.was_held = args.boxes == "on", args.colors, file, False
+        self.down, self.turn_off = None, False
 
     def flip_boxes(self):
         self.boxes = not self.boxes
@@ -562,12 +711,26 @@ class Choices:
         self.colors = LOOKS[(LOOKS.index(self.colors) + 1) % len(LOOKS)]
         save_settings(self.file, {"colors": self.colors})
 
+    def pressed(self):
+        self.down = time.monotonic()
+
+    def seconds(self):
+        return time.monotonic() - self.down if self.down else 0
+
+    def ask(self):
+        """Words for the screen while the button is held down for long."""
+        return "LET GO TO TURN OFF" if self.OFF <= self.seconds() < self.STUCK else ""
+
     def held(self):                                 # held down for 1 second
-        self.was_held = True
+        self.was_held, self.before = True, self.colors
         self.next_colors()
 
     def released(self):                             # a press counts as short only if it wasn't held
-        if not self.was_held:
+        time_down, self.down = self.seconds(), None
+        if self.OFF <= time_down < self.STUCK:
+            self.turn_off, self.colors = True, self.before          # keep the look from before this press
+            save_settings(self.file, {"colors": self.colors})
+        elif not self.was_held:
             self.flip_boxes()
         self.was_held = False
 
@@ -594,13 +757,27 @@ def view(args, choices):
     if screen:
         from gpiozero import Button
         button = Button(args.button, bounce_time=0.05, hold_time=1)
-        button.when_held, button.when_released = choices.held, choices.released
-    camera, finder = Camera(Source(args)), Finder(args)
-    camera.start()
-    finder.start()
+        button.when_pressed, button.when_held, button.when_released = choices.pressed, choices.held, choices.released
+    ends = crashes() if screen else 0
+    if screen:
+        crashes(ends + 1)                           # taken back after a minute without a crash
+    began = time.monotonic()
+    camera, finder, health = Camera(Source(args)), Finder(args, min(ends // 2, 2)), Health()
+    for thread in (camera, finder, health):
+        thread.start()
     count = 0
     try:
         while not camera.over:
+            still_alive()
+            if began and time.monotonic() - began > 60:
+                began = crashes(0) if screen else 0
+            if choices.turn_off and screen:
+                choices.turn_off = False
+                screen.show(message("TURNING OFF", "wait for the green light to stop"))
+                if subprocess.run(["sudo", "-n", "/usr/sbin/poweroff"]).returncode == 0:
+                    time.sleep(20)                  # systemd stops this program before that
+                screen.show(message("STILL ON", "could not turn off"))
+                time.sleep(2)
             seen = count
             grey, hottest, count = camera.newest(seen)
             if grey is None:
@@ -609,12 +786,17 @@ def view(args, choices):
                 if count != seen:
                     finder.give(grey)
                 people, ms, working = finder.latest()
-                note = "AI STOPPED" if not working else "AI starting" if not ms else f"AI {1000 / ms:.0f}/s"
+                finder.rest = 0.25 if health.hot else 0.0
+                if not working and finder.level < 2:
+                    finder = finder.backup()
+                name = finder.NAMES[finder.level]
+                note = "AI STOPPED" if not working else f"{name} starting" if not ms else f"{name} {1000 / ms:.0f}/s"
                 if working and not choices.boxes:
                     note = "boxes off"
                 if hottest is not None:
                     note += f"  max {hottest:.0f}C"
-                picture = draw(grey, people if choices.boxes else [], note, colors=choices.colors)
+                picture = draw(grey, people if choices.boxes else [], note, colors=choices.colors,
+                               warning=choices.ask() or health.warning or camera.source.warning)
             if screen:
                 screen.show(picture)
                 continue
@@ -629,6 +811,8 @@ def view(args, choices):
     finally:
         if screen:
             screen.off()
+            if sys.exc_info()[0] in (SystemExit, KeyboardInterrupt):
+                crashes(0)                          # stopped on purpose, so that wasn't a crash
 
 
 def main():
