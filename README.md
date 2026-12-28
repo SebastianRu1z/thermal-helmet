@@ -1,6 +1,6 @@
 # Thermal helmet
 
-A cheap DIY helmet display for airsoft: a camera feeds a Raspberry Pi 4, the Pi marks people, and a small screen in front of one eye shows the picture.
+A cheap DIY helmet display for airsoft: a camera feeds a Raspberry Pi 5, the Pi marks people, and a small screen in front of one eye shows the picture.
 
 **Status:** design stage. Nothing has been printed, wired or worn yet.
 
@@ -13,7 +13,7 @@ A cheap DIY helmet display for airsoft: a camera feeds a Raspberry Pi 4, the Pi 
 ## Current design
 ![The helmet with the thermal camera, eyepiece and Pi box](cad/v3-thermal-pi/preview.png)
 
-Thermal camera (USB) -> Raspberry Pi 4 -> 2 inch screen and lens in front of the right eye. The eyepiece can sit in front of the eye, sit raised so you glance up at it, or flip out of the way.
+Thermal camera (USB) -> Raspberry Pi 5 -> 2 inch screen and lens in front of the right eye. The eyepiece can sit in front of the eye, sit raised so you glance up at it, or flip out of the way.
 
 | Folder | What's in it |
 |---|---|
@@ -28,7 +28,7 @@ Thermal camera (USB) -> Raspberry Pi 4 -> 2 inch screen and lens in front of the
 | Part | Price seen |
 |---|---|
 | Topdon TC001 thermal camera, open box | $115 |
-| Raspberry Pi 4 | free |
+| Raspberry Pi 5 | free |
 | 2 inch ST7789 SPI screen | $13.49 |
 | Fresnel lens, 50 x 50 mm, 50 mm focal length | $6.91 |
 | Printed parts, screws, cables, power bank | not counted |

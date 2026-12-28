@@ -2,7 +2,7 @@
 <text x="40" y="56" font-size="34" fill="#1b2430" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Thermal helmet wiring</text>
 <text x="40" y="92" font-size="20" fill="#4a5666" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" >Hold the Pi with its USB sockets at the bottom. Pin 1 is then the top left pin. Turn everything off before you wire it.</text>
 <rect x="500" y="130" width="330" height="850" rx="14" fill="#e9f5ec" stroke="#2f8f57" stroke-width="3"/>
-<text x="665" y="168" font-size="24" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Raspberry Pi 4</text>
+<text x="665" y="168" font-size="24" fill="#1b2430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">Raspberry Pi 5</text>
 <rect x="595" y="185" width="140" height="614" rx="8" fill="#26303b" stroke="#26303b" stroke-width="3"/>
 <circle cx="630" cy="215" r="15" fill="#d63b3b" stroke="#fff" stroke-width="3"/>
 <text x="630" y="221" font-size="15" fill="#fff" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold">1</text>

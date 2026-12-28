@@ -2,7 +2,7 @@
 
 ![Wiring diagram](wiring.png)
 
-Thermal camera -> Raspberry Pi 4 -> screen. A 5 V, 3 A power bank runs the Pi, and the Pi powers the rest.
+Thermal camera -> Raspberry Pi 5 -> screen. A 5 V, 3 A power bank runs the Pi, and the Pi powers the rest.
 
 **Camera:** needs a cable with a USB-C socket on one end and a USB-A plug on the other. Use one of the Pi's USB-A ports. Its USB-C port is only for power here.
 

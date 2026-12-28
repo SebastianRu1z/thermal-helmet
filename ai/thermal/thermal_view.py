@@ -775,7 +775,7 @@ def view(args, choices):
                 began = crashes(0) if screen else 0
             if choices.turn_off and screen:
                 choices.turn_off = False
-                screen.show(message("TURNING OFF", "wait for the green light to stop"))
+                screen.show(message("TURNING OFF", "wait until no green light"))
                 if subprocess.run(["sudo", "-n", "/usr/sbin/poweroff"]).returncode == 0:
                     time.sleep(20)                  # systemd stops this program before that
                 screen.show(message("STILL ON", "could not turn off"))

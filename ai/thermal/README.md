@@ -41,7 +41,7 @@ sudo systemctl start thermal-helmet
 ## Use it
 
 - **Short press:** boxes on or off. **Hold 1 second:** next look (grey, red, glow). Both are remembered.
-- **Hold 5 seconds, then let go when it says so:** turns the Pi off safely. Wait until its green light stops, then unplug. No phone or WiFi needed.
+- **Hold 5 seconds, then let go when it says so:** turns the Pi off safely. Wait until no green light is on (a Pi 5 then shows red), then unplug. No phone or WiFi needed.
 - A sure box (60% or more) shows at once. A weaker one must be seen in 2 of the last 3 checks. A box goes after 2 missed checks.
 
 ## When something goes wrong in the woods
@@ -92,7 +92,7 @@ At 24 MHz the wires can carry at most about 19 pictures a second, and about 10 a
 
 ![grey, red and glow](looks.png)
 
-It finds people, not opponents. It hasn't been run on a real Pi or a real TC001 yet. It has run on an emulated Pi 4 processor, and in a full rehearsal with a pretend camera and screen (`tests/rehearsal.py`).
+It finds people, not opponents. It hasn't been run on a real Pi or a real TC001 yet. It has run on emulated Pi 4 and Pi 5 processors, and in a full rehearsal with a pretend camera and screen (`tests/rehearsal.py`).
 
 ## Where the training pictures came from
 
